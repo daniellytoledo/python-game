@@ -3,119 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PyQuest — Treine código, um exercício por vez</title>
+<title>PyGame — Treine código, um exercício por vez</title>
 <link rel="stylesheet" href="css/theme.css">
-<style>
-  .home-wrap {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 60px 24px 80px;
-  }
-
-  .logo-row {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin-bottom: 6px;
-  }
-
-  .logo {
-    font-family: var(--font-display);
-    font-size: 56px;
-    color: var(--green);
-    letter-spacing: 0.03em;
-  }
-
-  .logo::before { content: "> "; color: var(--green-dim); }
-
-  .cursor {
-    display: inline-block;
-    width: 12px;
-    height: 42px;
-    background: var(--green);
-    animation: piscar 1s steps(1) infinite;
-  }
-
-  @keyframes piscar { 50% { opacity: 0; } }
-
-  .tagline {
-    color: var(--green-dim);
-    font-size: 17px;
-    max-width: 560px;
-    line-height: 1.6;
-    margin-bottom: 56px;
-  }
-
-  .secao-titulo {
-    font-family: var(--font-display);
-    font-size: 26px;
-    color: var(--green);
-    border-bottom: 1px dashed var(--border);
-    padding-bottom: 10px;
-    margin-bottom: 28px;
-  }
-
-  .grid-jogos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-  }
-
-  .card-jogo {
-    padding: 26px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    position: relative;
-    min-height: 210px;
-  }
-
-  .card-jogo.disponivel:hover {
-    box-shadow: 0 0 22px rgba(0, 255, 65, 0.18);
-    transform: translateY(-2px);
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-
-  .card-jogo.bloqueado {
-    opacity: 0.45;
-  }
-
-  .card-icone { font-size: 34px; }
-
-  .card-titulo {
-    font-size: 21px;
-    color: var(--green-text);
-    font-weight: bold;
-  }
-
-  .card-desc {
-    font-size: 14px;
-    color: var(--green-dim);
-    line-height: 1.5;
-    flex-grow: 1;
-  }
-
-  .selo {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 11px;
-    border: 1px solid var(--green-dim);
-    padding: 3px 8px;
-    border-radius: 2px;
-    letter-spacing: 0.05em;
-    color: var(--green-dim);
-  }
-
-  .selo.em-breve { color: var(--amber); border-color: #6b5200; }
-
-  .rodape {
-    margin-top: 70px;
-    font-size: 13px;
-    color: #2b4a30;
-    text-align: center;
-  }
-</style>
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
 <canvas id="matrix-rain"></canvas>
@@ -123,7 +13,7 @@
 <div class="app home-wrap">
 
   <div class="logo-row">
-    <span class="logo">PyQuest</span><span class="cursor"></span>
+    <span class="logo">PyGame</span><span class="cursor"></span>
   </div>
   <p class="tagline">
     Exercícios curtos, progressivos e explicados — pra nunca mais esquecer o básico.
@@ -133,7 +23,7 @@
   <h2 class="secao-titulo">Jogos disponíveis</h2>
   <div class="grid-jogos">
 
-    <a href="games/python-basico/index.html" class="card-jogo panel disponivel" style="text-decoration:none;">
+    <a href="games/python-basico/index.html" class="card-jogo panel disponivel">
       <span class="selo">FÁCIL</span>
       <div class="card-icone">🐍</div>
       <div class="card-titulo">Python Básico</div>
@@ -141,7 +31,7 @@
         Sintaxe, variáveis, condicionais, laços e estruturas de dados.
         Do primeiro print() até seus primeiros loops.
       </div>
-      <span class="btn btn-primary" style="text-align:center;">Jogar agora</span>
+      <span class="btn btn-primary">Jogar agora</span>
     </a>
 
     <div class="card-jogo panel bloqueado">
@@ -166,7 +56,7 @@
 
   </div>
 
-  <p class="rodape">PyQuest — projeto de estudo, 100% front-end, sem servidor.</p>
+  <p class="rodape">PyGame — projeto de estudo, 100% front-end, sem servidor | Por daniellytoledo + IA</p>
 </div>
 
 <script src="css/matrix-rain.js"></script>

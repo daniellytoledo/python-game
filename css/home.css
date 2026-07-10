@@ -1,0 +1,114 @@
+.home-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+.logo-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 56px;
+  color: var(--green);
+  letter-spacing: 0.03em;
+}
+
+.logo::before { content: "> "; color: var(--green-dim); }
+
+.cursor {
+  display: inline-block;
+  width: 12px;
+  height: 42px;
+  background: var(--green);
+  animation: piscar 1s steps(1) infinite;
+}
+
+@keyframes piscar { 50% { opacity: 0; } }
+
+.tagline {
+  color: var(--green-dim);
+  font-size: 17px;
+  max-width: 560px;
+  line-height: 1.6;
+  margin-bottom: 56px;
+}
+
+.secao-titulo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--green);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 28px;
+}
+
+.grid-jogos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card-jogo {
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  min-height: 210px;
+  text-decoration: none;
+}
+
+.card-jogo.disponivel:hover {
+  box-shadow: 0 0 22px rgba(0, 255, 65, 0.18);
+  transform: translateY(-2px);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card-jogo.bloqueado {
+  opacity: 0.45;
+}
+
+.card-icone { font-size: 34px; }
+
+.card-titulo {
+  font-size: 21px;
+  color: var(--green-text);
+  font-weight: bold;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--green-dim);
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.card-jogo .btn {
+  text-align: center;
+}
+
+.selo {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 11px;
+  border: 1px solid var(--green-dim);
+  padding: 3px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  color: var(--green-dim);
+}
+
+.selo.em-breve { color: var(--amber); border-color: #6b5200; }
+
+.rodape {
+  margin-top: 70px;
+  font-size: 13px;
+  color: #2b4a30;
+  text-align: center;
+}

@@ -1,3 +1,5 @@
+.oculto { display: none; }
+
 .jogo-wrap {
   max-width: 820px;
   margin: 0 auto;

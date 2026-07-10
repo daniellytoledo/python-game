@@ -29,7 +29,7 @@
     </div>
     <div class="trilha">
       <div class="preenchido" id="barra-preenchida"></div>
-      <div class="personagem" id="personagem-progresso" style="left:0%">🕴️</div>
+      <div class="personagem" id="personagem-progresso">🕴️</div>
     </div>
   </section>
 
@@ -39,7 +39,7 @@
       <p class="detalhe">Isso acontece só na primeira vez — pode levar alguns segundos.</p>
     </div>
 
-    <div id="conteudo-questao" style="display:none;">
+    <div id="conteudo-questao" class="oculto">
       <div class="questao-cabecalho">
         <span class="badge-tipo" id="badge-tipo"></span>
         <span class="badge-xp" id="badge-xp"></span>
@@ -47,11 +47,11 @@
 
       <p class="enunciado" id="enunciado"></p>
 
-      <div id="area-codigo" style="display:none;">
+      <div id="area-codigo" class="oculto">
         <textarea id="editor-codigo" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
       </div>
 
-      <div id="area-multipla-escolha" style="display:none;"></div>
+      <div id="area-multipla-escolha" class="oculto"></div>
 
       <div class="linha-acoes">
         <button class="btn btn-primary" id="btn-enviar">Executar &amp; Enviar</button>
@@ -60,15 +60,15 @@
 
       <div id="area-feedback"></div>
 
-      <div id="area-dica" class="caixa-dica" style="display:none;"></div>
+      <div id="area-dica" class="caixa-dica oculto"></div>
 
-      <div id="area-explicacao" class="caixa-explicacao" style="display:none;">
+      <div id="area-explicacao" class="caixa-explicacao oculto">
         <h3>💡 Como funciona</h3>
         <p id="texto-explicacao"></p>
         <button class="btn btn-primary" id="btn-proxima">Próxima questão →</button>
       </div>
 
-      <div id="area-solucao" class="caixa-solucao" style="display:none;">
+      <div id="area-solucao" class="caixa-solucao oculto">
         <h3>📖 Resolução</h3>
         <p id="texto-explicacao-solucao"></p>
         <pre id="codigo-solucao"></pre>
@@ -80,7 +80,7 @@
   <footer class="rodape-jogo">
     <button class="btn" id="btn-exportar">⬇ Baixar progresso</button>
     <label class="btn" for="input-importar">⬆ Carregar progresso</label>
-    <input type="file" id="input-importar" accept=".json" style="display:none;">
+    <input type="file" id="input-importar" accept=".json" class="oculto">
     <button class="btn" id="btn-reiniciar">↺ Reiniciar progresso</button>
   </footer>
 

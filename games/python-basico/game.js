@@ -17,6 +17,8 @@ let estadoAtual = {
 
 // ---------- Elementos ----------
 const el = (id) => document.getElementById(id);
+const mostrar = (id) => el(id).classList.remove("oculto");
+const esconder = (id) => el(id).classList.add("oculto");
 
 // ---------- Progresso (localStorage) ----------
 function progressoPadrao() {
@@ -94,10 +96,10 @@ function atualizarBarraProgresso() {
 function limparAreasDeResultado() {
   el("area-feedback").textContent = "";
   el("area-feedback").className = "";
-  el("area-dica").style.display = "none";
+  esconder("area-dica");
   el("area-dica").textContent = "";
-  el("area-explicacao").style.display = "none";
-  el("area-solucao").style.display = "none";
+  esconder("area-explicacao");
+  esconder("area-solucao");
   el("btn-enviar").disabled = false;
 }
 
@@ -127,13 +129,13 @@ function renderQuestao() {
   limparAreasDeResultado();
 
   if (q.tipo === "codigo") {
-    el("area-codigo").style.display = "block";
-    el("area-multipla-escolha").style.display = "none";
+    mostrar("area-codigo");
+    esconder("area-multipla-escolha");
     el("editor-codigo").value = q.codigo_inicial || "";
   } else {
-    el("area-codigo").style.display = "none";
+    esconder("area-codigo");
+    mostrar("area-multipla-escolha");
     const container = el("area-multipla-escolha");
-    container.style.display = "flex";
     container.innerHTML = "";
     q.validacao.opcoes.forEach((opcao, idx) => {
       const label = document.createElement("label");
@@ -204,7 +206,7 @@ async function enviarResposta() {
     marcarComoResolvida(q);
     el("area-feedback").className = "ok";
     el("area-feedback").textContent = "✅ Certo! Bom trabalho.";
-    el("area-dica").style.display = "none";
+    esconder("area-dica");
     mostrarExplicacao(q);
   } else {
     estadoAtual.tentativasErradas++;
@@ -244,23 +246,23 @@ function mostrarDica(q) {
   const dicas = q.dicas || [];
   if (dicas.length === 0) return;
   const idx = Math.min(estadoAtual.indiceDica, dicas.length - 1);
-  el("area-dica").style.display = "block";
+  mostrar("area-dica");
   el("area-dica").textContent = "💡 Dica: " + dicas[idx];
   estadoAtual.indiceDica = Math.min(estadoAtual.indiceDica + 1, dicas.length - 1);
 }
 
 function mostrarSolucao(q) {
   estadoAtual.mostrandoSolucao = true;
-  el("area-dica").style.display = "none";
-  el("area-solucao").style.display = "block";
+  esconder("area-dica");
+  mostrar("area-solucao");
   el("texto-explicacao-solucao").textContent = q.explicacao;
   el("codigo-solucao").textContent = q.solucao;
   el("btn-enviar").disabled = true;
 }
 
 function mostrarExplicacao(q) {
-  el("area-explicacao").style.display = "block";
-  el("area-solucao").style.display = "none";
+  mostrar("area-explicacao");
+  esconder("area-solucao");
   el("texto-explicacao").textContent = q.explicacao;
   el("btn-enviar").disabled = true;
 }
@@ -316,15 +318,15 @@ async function iniciar() {
   TODAS_QUESTOES = await carregarQuestoes();
   await iniciarPyodide();
 
-  el("carregando-pyodide").style.display = "none";
-  el("conteudo-questao").style.display = "block";
+  esconder("carregando-pyodide");
+  mostrar("conteudo-questao");
 
   renderQuestao();
 
   el("btn-enviar").addEventListener("click", enviarResposta);
   el("btn-proxima").addEventListener("click", irParaProximaQuestao);
   el("btn-tentar-de-novo").addEventListener("click", () => {
-    el("area-solucao").style.display = "none";
+    esconder("area-solucao");
     el("btn-enviar").disabled = false;
     estadoAtual.mostrandoSolucao = false;
   });
