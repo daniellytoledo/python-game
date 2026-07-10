@@ -1,2 +1,49 @@
-# python-game
+# PyQuest 🐍
 
+Jogo de treino de Python, 100% front-end (HTML, CSS e JavaScript puro), sem backend e sem banco de dados.
+
+- Python roda de verdade no navegador via [Pyodide](https://pyodide.org) (WebAssembly).
+- Progresso é salvo no `localStorage` do navegador, com opção de **baixar** (exportar `.json`) e **carregar** (importar `.json`) o progresso manualmente — assim dá pra continuar em outro navegador/computador.
+- Questões ficam em arquivos `.json` versionados no próprio repositório (conteúdo estático, sem necessidade de banco de dados).
+
+## Estrutura do projeto
+
+```
+pyquest/
+├── index.html                     ← página inicial (escolha de jogos)
+├── css/
+│   ├── theme.css                  ← tema visual Matrix compartilhado
+│   └── matrix-rain.js             ← efeito de chuva de código (canvas)
+└── games/
+    └── python-basico/
+        ├── index.html             ← página do jogo
+        ├── style.css              ← estilo específico do jogo
+        ├── game.js                ← lógica (Pyodide, XP, tentativas, dicas)
+        └── questoes.json          ← banco de questões do nível fácil
+```
+
+## Como publicar no GitHub Pages (link público, sem deploy)
+
+1. Suba essa pasta como um repositório no GitHub.
+2. Vá em **Settings → Pages**.
+3. Em "Source", selecione a branch `main` (ou `master`) e a pasta `/ (root)`.
+4. Salve. Em ~1 minuto o GitHub gera um link tipo:
+   `https://seu-usuario.github.io/nome-do-repositorio/`
+5. Pronto — esse é o link que pode divulgar no LinkedIn. Não precisa de Vercel, Netlify nem nada além disso.
+
+⚠️ Importante: **não** funciona abrindo o arquivo `.html` cru pelo GitHub (raw.githubusercontent.com) — o GitHub Pages é obrigatório para o JavaScript rodar.
+
+## Status atual
+
+- ✅ Motor do jogo completo (Pyodide, XP, barra de progresso, dicas, solução, export/import).
+- ✅ Nível **Fácil**: 29 de 100 questões prontas, cobrindo do `print()` até laços `while`.
+- 🔜 Completar as 100 questões do nível fácil.
+- 🔜 Níveis Médio e Difícil (atualmente aparecem bloqueados na interface).
+- 🔜 Jogos futuros: Python para Análise de Dados, SQL (já com espaço reservado na home).
+
+## Regras do jogo (nível fácil)
+
+- Sem limite de tentativas.
+- Após **3 tentativas erradas** na mesma questão → aparece uma dica.
+- Após **8 tentativas erradas** → aparece a resolução completa com explicação, e o jogador pode tentar mais uma vez por conta própria.
+- XP só é somado na primeira vez que a questão é resolvida (resolver de novo não duplica XP).

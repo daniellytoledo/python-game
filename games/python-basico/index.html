@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyQuest — Python Básico</title>
+<link rel="stylesheet" href="../../css/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="matrix-rain"></canvas>
+
+<div class="app jogo-wrap">
+
+  <header class="topo">
+    <a href="../../index.html" class="voltar">&larr; PyQuest</a>
+    <div class="niveis" role="tablist" aria-label="Níveis de dificuldade">
+      <span class="nivel ativo" role="tab" aria-selected="true">Fácil</span>
+      <span class="nivel bloqueado" role="tab" aria-selected="false" title="Complete o nível fácil para desbloquear">Médio 🔒</span>
+      <span class="nivel bloqueado" role="tab" aria-selected="false" title="Complete o nível médio para desbloquear">Difícil 🔒</span>
+    </div>
+    <div class="xp-total"><span id="xp-valor">0</span> XP</div>
+  </header>
+
+  <section class="barra-progresso-wrap">
+    <div class="barra-info">
+      <span id="modulo-atual">Carregando...</span>
+      <span id="contador-questao">Questão 0 de 0</span>
+    </div>
+    <div class="trilha">
+      <div class="preenchido" id="barra-preenchida"></div>
+      <div class="personagem" id="personagem-progresso" style="left:0%">🕴️</div>
+    </div>
+  </section>
+
+  <main class="card-questao panel" id="card-questao">
+    <div class="carregando-pyodide" id="carregando-pyodide">
+      <p>Inicializando interpretador Python no navegador (Pyodide)...</p>
+      <p class="detalhe">Isso acontece só na primeira vez — pode levar alguns segundos.</p>
+    </div>
+
+    <div id="conteudo-questao" style="display:none;">
+      <div class="questao-cabecalho">
+        <span class="badge-tipo" id="badge-tipo"></span>
+        <span class="badge-xp" id="badge-xp"></span>
+      </div>
+
+      <p class="enunciado" id="enunciado"></p>
+
+      <div id="area-codigo" style="display:none;">
+        <textarea id="editor-codigo" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      </div>
+
+      <div id="area-multipla-escolha" style="display:none;"></div>
+
+      <div class="linha-acoes">
+        <button class="btn btn-primary" id="btn-enviar">Executar &amp; Enviar</button>
+        <span class="tentativas-info" id="tentativas-info"></span>
+      </div>
+
+      <div id="area-feedback"></div>
+
+      <div id="area-dica" class="caixa-dica" style="display:none;"></div>
+
+      <div id="area-explicacao" class="caixa-explicacao" style="display:none;">
+        <h3>💡 Como funciona</h3>
+        <p id="texto-explicacao"></p>
+        <button class="btn btn-primary" id="btn-proxima">Próxima questão →</button>
+      </div>
+
+      <div id="area-solucao" class="caixa-solucao" style="display:none;">
+        <h3>📖 Resolução</h3>
+        <p id="texto-explicacao-solucao"></p>
+        <pre id="codigo-solucao"></pre>
+        <button class="btn btn-primary" id="btn-tentar-de-novo">Entendi, quero tentar de novo</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape-jogo">
+    <button class="btn" id="btn-exportar">⬇ Baixar progresso</button>
+    <label class="btn" for="input-importar">⬆ Carregar progresso</label>
+    <input type="file" id="input-importar" accept=".json" style="display:none;">
+    <button class="btn" id="btn-reiniciar">↺ Reiniciar progresso</button>
+  </footer>
+
+</div>
+
+<script src="../../css/matrix-rain.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

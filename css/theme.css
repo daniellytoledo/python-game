@@ -1,0 +1,111 @@
+/* ===== PyQuest — Tema Matrix ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+
+:root {
+  --bg: #000000;
+  --bg-panel: #0a0f0a;
+  --bg-panel-raised: #0d160d;
+  --green: #00ff41;
+  --green-dim: #0aa62f;
+  --green-faint: #063d13;
+  --green-text: #b8ffc9;
+  --amber: #ffb700;
+  --red: #ff3b3b;
+  --border: #124a1f;
+  --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+  --font-display: 'VT323', 'Share Tech Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--green-text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+a { color: var(--green); }
+
+#matrix-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--green-faint); border: 1px solid var(--green-dim); }
+
+/* Focus visibility (acessibilidade) */
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+button {
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.btn {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--green-dim);
+  padding: 10px 20px;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  background: var(--green-faint);
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.35);
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn:disabled {
+  color: #2b4a30;
+  border-color: #1a2e1c;
+  cursor: not-allowed;
+  background: none;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--green-faint);
+  font-weight: bold;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.glow-text {
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.6);
+}

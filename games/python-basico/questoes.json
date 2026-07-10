@@ -1,0 +1,518 @@
+{
+  "modo": "facil",
+  "modulos": [
+    {
+      "nome": "Introdução e print()",
+      "questoes": [
+        {
+          "id": 1,
+          "tipo": "codigo",
+          "enunciado": "Toda jornada em Python começa com a função print(). Ela exibe um valor na tela.\n\nEscreva um código que imprima exatamente: Ola, mundo!",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "Ola, mundo!" },
+          "dicas": [
+            "A função para exibir texto na tela chama-se print().",
+            "Texto (strings) em Python fica entre aspas, simples ou duplas.",
+            "Sua linha deve ser exatamente: print(\"Ola, mundo!\")"
+          ],
+          "explicacao": "print() é a função mais básica de Python: ela envia um valor para a saída padrão (a tela). Tudo que está dentro dos parênteses é o que será exibido. Quando o conteúdo é texto, ele precisa estar entre aspas — isso é chamado de string.",
+          "solucao": "print(\"Ola, mundo!\")",
+          "xp": 10
+        },
+        {
+          "id": 2,
+          "tipo": "teorica",
+          "enunciado": "Qual das opções abaixo é a forma correta de imprimir o número 10 (e não o texto \"10\") no console?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": ["print(\"10\")", "print(10)", "print(10, texto)", "print = 10"],
+            "esperado": 1
+          },
+          "dicas": [
+            "Números não usam aspas em Python.",
+            "Aspas transformam qualquer coisa em texto (string), até números.",
+            "A resposta correta é print(10), sem aspas."
+          ],
+          "explicacao": "Quando um número está entre aspas, o Python o trata como texto (string), não como número. print(10) exibe o valor numérico puro, o que importa quando você for fazer contas com ele mais adiante.",
+          "solucao": "print(10)",
+          "xp": 10
+        },
+        {
+          "id": 3,
+          "tipo": "codigo",
+          "enunciado": "print() pode receber vários valores separados por vírgula — ele os imprime na mesma linha, separados por espaço automaticamente.\n\nImprima os valores 1, 2 e 3 usando um único print().",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "1 2 3" },
+          "dicas": [
+            "Separe os valores por vírgula dentro do mesmo print().",
+            "print(1, 2, 3) já resolve — o Python coloca os espaços pra você.",
+            "Sua linha deve ser: print(1, 2, 3)"
+          ],
+          "explicacao": "Quando você passa vários argumentos para print(), ele os concatena automaticamente separando por um espaço (esse comportamento pode ser mudado com o parâmetro sep, mas isso é conteúdo mais avançado).",
+          "solucao": "print(1, 2, 3)",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "nome": "Variáveis e Tipos de Dados",
+      "questoes": [
+        {
+          "id": 4,
+          "tipo": "codigo",
+          "enunciado": "Variáveis guardam valores para usar depois. Em Python, não é preciso declarar o tipo.\n\nCrie uma variável chamada nome com o valor \"Ana\" e depois imprima essa variável.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "Ana" },
+          "dicas": [
+            "Atribuição em Python usa o sinal de igual: variavel = valor",
+            "Depois de criar a variável, use print(nome) para exibi-la.",
+            "Seu código deve ter duas linhas: nome = \"Ana\" e print(nome)"
+          ],
+          "explicacao": "Criar uma variável em Python é simplesmente nome = \"Ana\". Diferente de outras linguagens, você não precisa escrever o tipo (como string nome). O Python identifica o tipo automaticamente pelo valor atribuído — isso é chamado de tipagem dinâmica.",
+          "solucao": "nome = \"Ana\"\nprint(nome)",
+          "xp": 10
+        },
+        {
+          "id": 5,
+          "tipo": "teorica",
+          "enunciado": "Qual é o tipo de dado da variável abaixo?\n\nidade = 25",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": ["str (texto)", "int (número inteiro)", "float (número decimal)", "bool (verdadeiro/falso)"],
+            "esperado": 1
+          },
+          "dicas": [
+            "Repare que o valor 25 não tem aspas nem ponto decimal.",
+            "Números sem casas decimais são do tipo int.",
+            "A resposta é int."
+          ],
+          "explicacao": "Python tem quatro tipos básicos principais: int (inteiros como 25), float (decimais como 25.5), str (texto como \"25\") e bool (True ou False). Você pode verificar o tipo de qualquer variável usando type(variavel).",
+          "solucao": "idade = 25\nprint(type(idade))  # <class 'int'>",
+          "xp": 10
+        },
+        {
+          "id": 6,
+          "tipo": "codigo",
+          "enunciado": "Crie duas variáveis: altura recebendo 1.75 e nome recebendo \"Carlos\". Depois imprima apenas a variável altura.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "1.75" },
+          "dicas": [
+            "Números com casa decimal usam ponto, não vírgula: 1.75",
+            "Crie as duas variáveis, mas só precisa imprimir altura.",
+            "altura = 1.75 \\n nome = \"Carlos\" \\n print(altura)"
+          ],
+          "explicacao": "Números decimais em Python são do tipo float e usam ponto (não vírgula) como separador. Mesmo criando várias variáveis, você escolhe qual delas imprimir.",
+          "solucao": "altura = 1.75\nnome = \"Carlos\"\nprint(altura)",
+          "xp": 10
+        },
+        {
+          "id": 7,
+          "tipo": "codigo",
+          "enunciado": "É possível trocar o valor de uma variável a qualquer momento.\n\nCrie uma variável x com valor 5, depois mude o valor de x para 8, e imprima x.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "8" },
+          "dicas": [
+            "Basta atribuir um novo valor à mesma variável: x = 8",
+            "O print deve vir depois da segunda atribuição, para mostrar o valor mais recente.",
+            "x = 5 \\n x = 8 \\n print(x)"
+          ],
+          "explicacao": "Uma variável não é fixa — ela é uma referência que pode ser reatribuída quantas vezes você quiser. O print sempre mostra o valor mais recente atribuído a ela.",
+          "solucao": "x = 5\nx = 8\nprint(x)",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "nome": "Entrada de Dados (input)",
+      "questoes": [
+        {
+          "id": 8,
+          "tipo": "teorica",
+          "enunciado": "A função input() sempre retorna qual tipo de dado, mesmo que o usuário digite um número?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": ["int", "float", "str (texto)", "Depende do que for digitado"],
+            "esperado": 2
+          },
+          "dicas": [
+            "input() lê tudo que o usuário digita como caracteres.",
+            "Mesmo digitando 25, o resultado vem como texto \"25\".",
+            "A resposta é str — sempre texto."
+          ],
+          "explicacao": "input() sempre devolve uma string, independente do que a pessoa digitou. Se você precisa de um número, tem que converter manualmente com int() ou float(), por exemplo: idade = int(input(\"Idade: \")).",
+          "solucao": "idade = int(input(\"Idade: \"))",
+          "xp": 10
+        },
+        {
+          "id": 9,
+          "tipo": "codigo",
+          "enunciado": "Quando queremos converter o retorno de input() para número, usamos int() ou float().\n\nSem usar input() (pois este jogo não recebe entrada do usuário), simule a conversão: crie uma variável texto com o valor \"42\" (como string), converta para inteiro guardando em numero, e imprima numero.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "42" },
+          "dicas": [
+            "Use a função int() para converter uma string em número inteiro.",
+            "numero = int(texto) faz a conversão.",
+            "texto = \"42\" \\n numero = int(texto) \\n print(numero)"
+          ],
+          "explicacao": "int() converte uma string numérica para um número inteiro de verdade, permitindo fazer contas com o valor. Se a string não representar um número válido (como \"abc\"), o Python gera um erro (ValueError).",
+          "solucao": "texto = \"42\"\nnumero = int(texto)\nprint(numero)",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "nome": "Operadores Aritméticos",
+      "questoes": [
+        {
+          "id": 10,
+          "tipo": "codigo",
+          "enunciado": "Imprima o resultado da soma de 7 e 5.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "12" },
+          "dicas": [
+            "O operador de soma em Python é +",
+            "Você pode fazer a conta direto dentro do print.",
+            "print(7 + 5)"
+          ],
+          "explicacao": "Python calcula expressões matemáticas diretamente. print(7 + 5) primeiro resolve a conta (12) e depois imprime o resultado.",
+          "solucao": "print(7 + 5)",
+          "xp": 10
+        },
+        {
+          "id": 11,
+          "tipo": "codigo",
+          "enunciado": "A divisão comum em Python (/) sempre retorna float. Imprima o resultado de 10 dividido por 2.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "5.0" },
+          "dicas": [
+            "O operador de divisão é /",
+            "Mesmo divisão exata retorna float, então o resultado é 5.0, não 5.",
+            "print(10 / 2)"
+          ],
+          "explicacao": "Em Python 3, o operador / sempre retorna um número float, mesmo quando a divisão é exata (10/2 vira 5.0). Se você quiser uma divisão que descarta a parte decimal e retorna inteiro, existe o operador //, chamado divisão inteira.",
+          "solucao": "print(10 / 2)",
+          "xp": 15
+        },
+        {
+          "id": 12,
+          "tipo": "teorica",
+          "enunciado": "Qual o resultado de: 10 // 3",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": ["3.33", "3", "3.0", "1"],
+            "esperado": 1
+          },
+          "dicas": [
+            "// é a divisão inteira: ela descarta a parte decimal.",
+            "10 dividido por 3 dá 3.33..., e a divisão inteira descarta o restante.",
+            "A resposta é 3."
+          ],
+          "explicacao": "// é a divisão inteira (floor division): ela divide e arredonda para baixo, descartando as casas decimais. Já o operador % (módulo) retorna o resto dessa divisão — no caso, 10 % 3 seria 1.",
+          "solucao": "print(10 // 3)  # 3\nprint(10 % 3)   # 1 (resto)",
+          "xp": 15
+        },
+        {
+          "id": 13,
+          "tipo": "codigo",
+          "enunciado": "O operador ** eleva um número a uma potência. Imprima o resultado de 2 elevado a 5.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "32" },
+          "dicas": [
+            "Use ** para potenciação, não ^",
+            "2 ** 5 significa 2 elevado a 5.",
+            "print(2 ** 5)"
+          ],
+          "explicacao": "Em Python, ^ não é potência (é um operador bit a bit chamado XOR). A potenciação correta usa dois asteriscos: **. Então 2 ** 5 é 2×2×2×2×2 = 32.",
+          "solucao": "print(2 ** 5)",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Comparação e Operadores Lógicos",
+      "questoes": [
+        {
+          "id": 14,
+          "tipo": "codigo",
+          "enunciado": "Operadores de comparação retornam True ou False. Imprima o resultado de 10 > 5.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "True" },
+          "dicas": [
+            "O operador > compara se o valor da esquerda é maior.",
+            "10 é maior que 5, então o resultado é True.",
+            "print(10 > 5)"
+          ],
+          "explicacao": "Comparações como >, <, >=, <=, == e != sempre retornam um valor booleano: True ou False. Esses valores são a base para decisões (if) e repetições (while), que veremos mais adiante.",
+          "solucao": "print(10 > 5)",
+          "xp": 10
+        },
+        {
+          "id": 15,
+          "tipo": "teorica",
+          "enunciado": "Qual a diferença entre = e == em Python?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": [
+              "Não há diferença, são intercambiáveis",
+              "= atribui um valor, == compara dois valores",
+              "= compara, == atribui",
+              "== só funciona com números"
+            ],
+            "esperado": 1
+          },
+          "dicas": [
+            "= é usado para criar/atualizar variáveis.",
+            "== é usado dentro de comparações, como em if x == 5.",
+            "A resposta certa é: = atribui, == compara."
+          ],
+          "explicacao": "Esse é um dos erros mais comuns de quem está começando. x = 5 guarda o valor 5 na variável x. Já x == 5 pergunta 'x é igual a 5?' e retorna True ou False, sem alterar x.",
+          "solucao": "x = 5        # atribuição\nprint(x == 5) # comparação -> True",
+          "xp": 10
+        },
+        {
+          "id": 16,
+          "tipo": "codigo",
+          "enunciado": "Os operadores lógicos and, or e not combinam condições. Imprima o resultado de: True and False",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "False" },
+          "dicas": [
+            "and só retorna True se AMBOS os lados forem True.",
+            "Aqui um lado é True e o outro é False, então o resultado é False.",
+            "print(True and False)"
+          ],
+          "explicacao": "and exige que as duas condições sejam verdadeiras para o resultado ser True. or basta que uma seja verdadeira. not inverte o valor (not True vira False). Esses operadores são essenciais para condições mais complexas em if.",
+          "solucao": "print(True and False)",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Strings (Texto)",
+      "questoes": [
+        {
+          "id": 17,
+          "tipo": "codigo",
+          "enunciado": "Strings podem ser concatenadas (unidas) com o operador +. Crie duas variáveis: nome = \"Maria\" e sobrenome = \"Silva\", e imprima a concatenação delas com um espaço no meio, resultando em: Maria Silva",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "Maria Silva" },
+          "dicas": [
+            "Use + para juntar strings, e adicione \" \" (espaço) entre elas.",
+            "print(nome + \" \" + sobrenome)",
+            "nome = \"Maria\" \\n sobrenome = \"Silva\" \\n print(nome + \" \" + sobrenome)"
+          ],
+          "explicacao": "O operador + em strings realiza concatenação (união de textos), diferente do + em números, que soma. É preciso adicionar manualmente espaços ou outros caracteres entre as partes.",
+          "solucao": "nome = \"Maria\"\nsobrenome = \"Silva\"\nprint(nome + \" \" + sobrenome)",
+          "xp": 15
+        },
+        {
+          "id": 18,
+          "tipo": "codigo",
+          "enunciado": "A função len() retorna o tamanho (quantidade de caracteres) de uma string. Imprima o tamanho da palavra \"Python\".",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "6" },
+          "dicas": [
+            "len() conta quantos caracteres a string tem.",
+            "\"Python\" tem 6 letras.",
+            "print(len(\"Python\"))"
+          ],
+          "explicacao": "len() é uma função embutida que funciona com strings, listas, tuplas e outros tipos que têm um 'tamanho'. Em strings, ela conta cada caractere, incluindo espaços.",
+          "solucao": "print(len(\"Python\"))",
+          "xp": 10
+        },
+        {
+          "id": 19,
+          "tipo": "codigo",
+          "enunciado": "Métodos de string como .upper() e .lower() mudam a caixa do texto. Imprima a palavra \"python\" toda em maiúsculas.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "PYTHON" },
+          "dicas": [
+            "Use o método .upper() após a string.",
+            "\"python\".upper() transforma tudo em maiúsculo.",
+            "print(\"python\".upper())"
+          ],
+          "explicacao": "Métodos são funções ligadas a um objeto, chamadas com um ponto: texto.upper(). .upper() converte tudo para maiúsculas, .lower() para minúsculas, sem alterar a string original (strings são imutáveis em Python).",
+          "solucao": "print(\"python\".upper())",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Condicionais (if / elif / else)",
+      "questoes": [
+        {
+          "id": 20,
+          "tipo": "codigo",
+          "enunciado": "Crie uma variável idade = 20. Depois, use if/else para imprimir \"Maior de idade\" caso idade seja maior ou igual a 18, ou \"Menor de idade\" caso contrário.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "Maior de idade" },
+          "dicas": [
+            "A estrutura é: if condicao:  (com dois pontos) e o bloco de dentro é indentado.",
+            "Use >= para 'maior ou igual'.",
+            "if idade >= 18: \\n     print(\"Maior de idade\") \\n else: \\n     print(\"Menor de idade\")"
+          ],
+          "explicacao": "if testa uma condição; se for True, executa o bloco indentado logo abaixo. else executa quando a condição é False. A indentação (geralmente 4 espaços) é obrigatória em Python — é assim que ele sabe o que pertence a cada bloco.",
+          "solucao": "idade = 20\nif idade >= 18:\n    print(\"Maior de idade\")\nelse:\n    print(\"Menor de idade\")",
+          "xp": 20
+        },
+        {
+          "id": 21,
+          "tipo": "codigo",
+          "enunciado": "elif permite testar múltiplas condições em sequência. Crie nota = 7. Imprima \"Aprovado\" se nota >= 6, \"Recuperação\" se nota >= 4, ou \"Reprovado\" caso contrário.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "Aprovado" },
+          "dicas": [
+            "Use if para o primeiro caso, elif para o(s) do meio, e else para o último.",
+            "As condições são checadas em ordem, de cima para baixo.",
+            "if nota >= 6: \\n     print(\"Aprovado\") \\n elif nota >= 4: \\n     print(\"Recuperação\") \\n else: \\n     print(\"Reprovado\")"
+          ],
+          "explicacao": "elif (contração de 'else if') permite encadear várias condições. O Python testa cada uma em ordem e executa apenas o primeiro bloco cuja condição seja verdadeira — os demais são ignorados, mesmo que também sejam True.",
+          "solucao": "nota = 7\nif nota >= 6:\n    print(\"Aprovado\")\nelif nota >= 4:\n    print(\"Recuperação\")\nelse:\n    print(\"Reprovado\")",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "nome": "Listas",
+      "questoes": [
+        {
+          "id": 22,
+          "tipo": "codigo",
+          "enunciado": "Listas guardam vários valores em uma única variável. Crie a lista frutas = [\"maçã\", \"banana\", \"uva\"] e imprima a lista inteira.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "['maçã', 'banana', 'uva']" },
+          "dicas": [
+            "Listas usam colchetes [ ] e vírgulas entre os itens.",
+            "print(frutas) mostra a lista formatada exatamente como foi criada.",
+            "frutas = [\"maçã\", \"banana\", \"uva\"] \\n print(frutas)"
+          ],
+          "explicacao": "Listas são coleções ordenadas e mutáveis de valores, criadas com colchetes. Ao imprimir uma lista inteira, o Python mostra os itens entre aspas simples e colchetes, no formato ['item1', 'item2', ...].",
+          "solucao": "frutas = [\"maçã\", \"banana\", \"uva\"]\nprint(frutas)",
+          "xp": 15
+        },
+        {
+          "id": 23,
+          "tipo": "codigo",
+          "enunciado": "Acessamos um item da lista pelo índice, começando em 0. Dado numeros = [10, 20, 30, 40], imprima o segundo item da lista (índice 1).",
+          "codigo_inicial": "numeros = [10, 20, 30, 40]\n",
+          "validacao": { "tipo": "saida", "esperado": "20" },
+          "dicas": [
+            "Índices em Python começam do zero: numeros[0] é o primeiro item.",
+            "O segundo item está no índice 1.",
+            "print(numeros[1])"
+          ],
+          "explicacao": "Em Python (e na maioria das linguagens), listas são indexadas a partir de 0. Então numeros[0] é 10, numeros[1] é 20, e assim por diante. Índices negativos também funcionam: numeros[-1] pega o último item.",
+          "solucao": "numeros = [10, 20, 30, 40]\nprint(numeros[1])",
+          "xp": 15
+        },
+        {
+          "id": 24,
+          "tipo": "codigo",
+          "enunciado": "O método .append() adiciona um item ao final da lista. Dado lista = [1, 2, 3], adicione o número 4 e depois imprima a lista completa.",
+          "codigo_inicial": "lista = [1, 2, 3]\n",
+          "validacao": { "tipo": "saida", "esperado": "[1, 2, 3, 4]" },
+          "dicas": [
+            "Use lista.append(valor) para adicionar ao final.",
+            "Depois de dar append, é só imprimir a lista normalmente.",
+            "lista.append(4) \\n print(lista)"
+          ],
+          "explicacao": ".append() modifica a lista original, adicionando o novo item ao final. É diferente de criar uma lista nova — a mesma variável lista passa a conter o item extra.",
+          "solucao": "lista = [1, 2, 3]\nlista.append(4)\nprint(lista)",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Laço for",
+      "questoes": [
+        {
+          "id": 25,
+          "tipo": "codigo",
+          "enunciado": "O laço for percorre cada item de uma sequência. Use for para imprimir cada número da lista [1, 2, 3], um por linha.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "1\n2\n3" },
+          "dicas": [
+            "A sintaxe é: for variavel in lista:",
+            "Dentro do for, use print(variavel) — indentado.",
+            "for n in [1, 2, 3]: \\n     print(n)"
+          ],
+          "explicacao": "for item in sequencia: repete o bloco indentado uma vez para cada elemento da sequência, atribuindo o valor atual à variável (aqui chamada de n). Isso evita repetir print() manualmente para cada item.",
+          "solucao": "for n in [1, 2, 3]:\n    print(n)",
+          "xp": 20
+        },
+        {
+          "id": 26,
+          "tipo": "codigo",
+          "enunciado": "A função range(n) gera números de 0 até n-1. Use for com range(5) para imprimir os números de 0 a 4, um por linha.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "0\n1\n2\n3\n4" },
+          "dicas": [
+            "range(5) gera 0, 1, 2, 3, 4 — nunca inclui o próprio 5.",
+            "for i in range(5): \\n     print(i)",
+            "Não esqueça a indentação do print dentro do for."
+          ],
+          "explicacao": "range(n) gera uma sequência de números começando em 0 até n-1 (o valor n nunca é incluído). É a forma mais comum de repetir algo um número fixo de vezes em Python.",
+          "solucao": "for i in range(5):\n    print(i)",
+          "xp": 20
+        },
+        {
+          "id": 27,
+          "tipo": "codigo",
+          "enunciado": "Use for com range() para imprimir a soma de 1 até 5 (ou seja, calcule 1+2+3+4+5 e imprima apenas o total).",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "15" },
+          "dicas": [
+            "Crie uma variável soma = 0 antes do laço, para ir acumulando.",
+            "Dentro do for, faça soma = soma + i (ou soma += i).",
+            "soma = 0 \\n for i in range(1, 6): \\n     soma = soma + i \\n print(soma)"
+          ],
+          "explicacao": "Esse é o padrão de 'acumulador': uma variável começa em 0 (ou vazia) fora do laço, e a cada repetição vai somando o valor atual. range(1, 6) gera de 1 até 5, incluindo o 5 mas não o 6.",
+          "solucao": "soma = 0\nfor i in range(1, 6):\n    soma = soma + i\nprint(soma)",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "nome": "Laço while",
+      "questoes": [
+        {
+          "id": 28,
+          "tipo": "codigo",
+          "enunciado": "while repete um bloco enquanto uma condição for True. Crie contador = 1 e use while para imprimir de 1 até 3, um por linha, incrementando o contador a cada volta.",
+          "codigo_inicial": "",
+          "validacao": { "tipo": "saida", "esperado": "1\n2\n3" },
+          "dicas": [
+            "A condição do while deve parar de ser True quando contador passar de 3.",
+            "Não esqueça de incrementar o contador dentro do laço (contador += 1), ou ele nunca para.",
+            "contador = 1 \\n while contador <= 3: \\n     print(contador) \\n     contador += 1"
+          ],
+          "explicacao": "while condicao: repete o bloco enquanto a condição for True. Diferente do for, você precisa atualizar manualmente a variável de controle dentro do laço — esquecer isso é a causa mais comum de loop infinito.",
+          "solucao": "contador = 1\nwhile contador <= 3:\n    print(contador)\n    contador += 1",
+          "xp": 20
+        },
+        {
+          "id": 29,
+          "tipo": "teorica",
+          "enunciado": "O que acontece se você esquecer de incrementar a variável de controle dentro de um while?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": [
+              "O Python gera um erro de sintaxe imediatamente",
+              "O laço executa apenas uma vez",
+              "O laço se repete para sempre (loop infinito)",
+              "O Python ignora o while"
+            ],
+            "esperado": 2
+          },
+          "dicas": [
+            "A condição do while é testada a cada repetição, sem mudar sozinha.",
+            "Se a condição nunca deixa de ser True, o laço nunca para.",
+            "A resposta certa é: loop infinito."
+          ],
+          "explicacao": "Se a condição do while nunca se torna False, o programa fica preso repetindo o bloco para sempre — isso trava o programa (ou o navegador, no caso de código rodando na web). Por isso é essencial sempre garantir que algo dentro do laço eventualmente torne a condição falsa.",
+          "solucao": "contador = 1\nwhile contador <= 3:\n    print(contador)\n    contador += 1  # sem esta linha, o laço nunca termina",
+          "xp": 15
+        }
+      ]
+    }
+  ]
+}
