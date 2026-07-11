@@ -22,7 +22,7 @@ const esconder = (id) => el(id).classList.add("oculto");
 
 // ---------- Progresso (localStorage) ----------
 function progressoPadrao() {
-  return { xp: 0, indiceAtual: 0, respondidas: {} };
+  return { xp: 0, indiceAtual: 0, respondidas: {}, avatarId: null, modoPilula: null };
 }
 
 function carregarProgresso() {
@@ -44,6 +44,20 @@ function salvarProgresso(progresso) {
 }
 
 let progresso = carregarProgresso();
+
+// ---------- Avatar (imagem do personagem na barra de progresso) ----------
+const cacheAvatarDataURL = {};
+function dataURLDoAvatarAtual() {
+  const id = progresso.avatarId || AVATARES[0].id;
+  if (!cacheAvatarDataURL[id]) {
+    cacheAvatarDataURL[id] = gerarDataURLAvatar(buscarAvatarPorId(id), 4);
+  }
+  return cacheAvatarDataURL[id];
+}
+
+function ehModoHardcore() {
+  return progresso.modoPilula === "vermelho";
+}
 
 // ---------- Carregar questões ----------
 async function carregarQuestoes() {
@@ -87,6 +101,7 @@ function atualizarBarraProgresso() {
   const pct = total > 0 ? Math.min(100, (atual / total) * 100) : 0;
   el("barra-preenchida").style.width = pct + "%";
   el("personagem-progresso").style.left = pct + "%";
+  el("personagem-progresso").src = dataURLDoAvatarAtual();
   el("contador-questao").textContent = `Questão ${Math.min(atual + 1, total)} de ${total}`;
   const q = questaoAtual();
   el("modulo-atual").textContent = q ? q.modulo : "Concluído!";
@@ -100,7 +115,13 @@ function limparAreasDeResultado() {
   el("area-dica").textContent = "";
   esconder("area-explicacao");
   esconder("area-solucao");
+  esconder("btn-revelar-hardcore");
   el("btn-enviar").disabled = false;
+  const consoleEl = el("console-conteudo");
+  if (consoleEl) {
+    consoleEl.textContent = 'Clique em "Executar & Enviar" para rodar seu código aqui.';
+    consoleEl.className = "console-conteudo vazio";
+  }
 }
 
 function renderQuestao() {
@@ -108,8 +129,15 @@ function renderQuestao() {
 
   if (!q) {
     // Acabaram as questões do nível fácil
-    el("conteudo-questao").innerHTML =
-      '<p style="font-size:20px; text-align:center; padding: 40px 0;">🎉 Você concluiu todas as questões do nível fácil!<br><span style="font-size:14px; color: var(--green-dim);">O nível médio ainda está sendo preparado.</span></p>';
+    el("conteudo-questao").innerHTML = `
+      <div class="tela-conclusao">
+        <div class="titulo-conclusao">🎉 Nível Fácil concluído!</div>
+        <p class="subtitulo-conclusao">Você resolveu todas as questões disponíveis por enquanto. O nível médio ainda está sendo preparado.</p>
+        <div class="acoes-conclusao">
+          <a href="../../index.html" class="btn btn-primary">🏠 Voltar para a Home</a>
+          <button class="btn" disabled title="Em desenvolvimento">▶ Modo Médio (em breve)</button>
+        </div>
+      </div>`;
     atualizarBarraProgresso();
     return;
   }
@@ -120,6 +148,7 @@ function renderQuestao() {
     indiceDica: 0,
     resolvida: (progresso.respondidas[q.id] && progresso.respondidas[q.id].resolvida) || false,
     mostrandoSolucao: false,
+    abriuMaoDoXP: false,
   };
 
   el("badge-tipo").textContent = q.tipo === "codigo" ? "💻 Exercício de código" : "📘 Teórica";
@@ -168,6 +197,37 @@ function atualizarTentativasInfo() {
   }
 }
 
+// ---------- Console de saída (estilo IDE) ----------
+function atualizarConsole(texto, ehErro) {
+  const consoleEl = el("console-conteudo");
+  if (!consoleEl) return;
+  consoleEl.textContent = texto && texto.length > 0 ? texto : "(o código rodou sem imprimir nada)";
+  consoleEl.className = "console-conteudo" + (ehErro ? " erro-saida" : "");
+}
+
+// ---------- Animação de XP flutuante ----------
+function animarXP(valor, tipo) {
+  const area = el("xp-flutuante-area");
+  if (!area) return;
+  const spanFlutuante = document.createElement("span");
+  spanFlutuante.className = "xp-flutuante " + tipo;
+  spanFlutuante.textContent = (tipo === "ganho" ? "+" : "-") + valor + " XP";
+  area.appendChild(spanFlutuante);
+  setTimeout(() => spanFlutuante.remove(), 1200);
+}
+
+function calcularPerdaXP(q) {
+  return Math.max(1, Math.round(q.xp * 0.1));
+}
+
+function aplicarPerdaXP(q) {
+  const perda = calcularPerdaXP(q);
+  progresso.xp = Math.max(0, progresso.xp - perda);
+  salvarProgresso(progresso);
+  el("xp-valor").textContent = progresso.xp;
+  animarXP(perda, "perda");
+}
+
 // ---------- Validação ----------
 async function enviarResposta() {
   const q = questaoAtual();
@@ -183,12 +243,31 @@ async function enviarResposta() {
   if (q.tipo === "codigo") {
     const codigoUsuario = el("editor-codigo").value;
     const resultado = await executarPython(codigoUsuario);
+
     if (!resultado.ok) {
       mensagemErro = "Seu código gerou um erro: " + resultado.erro.split("\n").pop();
+      atualizarConsole(resultado.erro.split("\n").slice(-4).join("\n"), true);
     } else {
       const saidaLimpa = resultado.saida.replace(/\n$/, "");
+      atualizarConsole(saidaLimpa, false);
       acertou = saidaLimpa.trim() === q.validacao.esperado.trim();
-      if (!acertou) mensagemErro = "A saída não bateu com o esperado.";
+      if (!acertou) {
+        mensagemErro = "A saída não bateu com o esperado.";
+      } else {
+        // Checagens extras: garantem que o enunciado foi seguido de verdade,
+        // não só que a saída bateu por coincidência (ex: valor "chumbado" no código).
+        const obrigatorios = q.validacao.regex_obrigatorio || [];
+        const proibidos = q.validacao.regex_proibido || [];
+
+        const faltouObrigatorio = obrigatorios.some((padrao) => !new RegExp(padrao).test(codigoUsuario));
+        const usouProibido = proibidos.some((padrao) => new RegExp(padrao).test(codigoUsuario));
+
+        if (faltouObrigatorio || usouProibido) {
+          acertou = false;
+          mensagemErro = q.validacao.mensagem_regex ||
+            "A saída até bateu, mas seu código não seguiu exatamente o que o enunciado pediu.";
+        }
+      }
     }
   } else {
     const selecionado = document.querySelector('input[name="opcao-me"]:checked');
@@ -211,15 +290,27 @@ async function enviarResposta() {
   } else {
     estadoAtual.tentativasErradas++;
     salvarTentativas(q);
+
+    if (ehModoHardcore()) {
+      aplicarPerdaXP(q);
+    }
+
     el("area-feedback").className = "erro";
     el("area-feedback").textContent = "❌ " + mensagemErro + " Tente novamente.";
     atualizarTentativasInfo();
     el("btn-enviar").disabled = false;
 
-    if (estadoAtual.tentativasErradas >= LIMITE_TENTATIVAS_SOLUCAO) {
-      mostrarSolucao(q);
-    } else if (estadoAtual.tentativasErradas >= LIMITE_TENTATIVAS_DICA) {
-      mostrarDica(q);
+    if (ehModoHardcore()) {
+      // Modo hardcore: nunca mostra dica nem revela a solução sozinho.
+      if (estadoAtual.tentativasErradas >= LIMITE_TENTATIVAS_SOLUCAO) {
+        mostrar("btn-revelar-hardcore");
+      }
+    } else {
+      if (estadoAtual.tentativasErradas >= LIMITE_TENTATIVAS_SOLUCAO) {
+        mostrarSolucao(q);
+      } else if (estadoAtual.tentativasErradas >= LIMITE_TENTATIVAS_DICA) {
+        mostrarDica(q);
+      }
     }
   }
 }
@@ -235,8 +326,10 @@ function marcarComoResolvida(q) {
   const jaResolvida = progresso.respondidas[q.id] && progresso.respondidas[q.id].resolvida;
   if (!progresso.respondidas[q.id]) progresso.respondidas[q.id] = { tentativas: 0, resolvida: false };
   progresso.respondidas[q.id].resolvida = true;
-  if (!jaResolvida) {
-    progresso.xp += q.xp;
+  if (!jaResolvida && !estadoAtual.abriuMaoDoXP) {
+    const xpGanho = ehModoHardcore() ? q.xp * 2 : q.xp;
+    progresso.xp += xpGanho;
+    animarXP(xpGanho, "ganho");
   }
   salvarProgresso(progresso);
   el("xp-valor").textContent = progresso.xp;
@@ -258,6 +351,13 @@ function mostrarSolucao(q) {
   el("texto-explicacao-solucao").textContent = q.explicacao;
   el("codigo-solucao").textContent = q.solucao;
   el("btn-enviar").disabled = true;
+}
+
+function revelarSolucaoHardcore(q) {
+  estadoAtual.abriuMaoDoXP = true;
+  esconder("btn-revelar-hardcore");
+  mostrarSolucao(q);
+  el("btn-enviar").disabled = false; // no hardcore, ele ainda pode tentar digitar e enviar por conta própria
 }
 
 function mostrarExplicacao(q) {
@@ -313,6 +413,84 @@ function reiniciarProgresso() {
   renderQuestao();
 }
 
+// ---------- Tela de seleção (avatar + pílula) ----------
+let selecaoTemp = { avatarId: null, modo: null };
+
+function montarCartoesAvatar() {
+  const grade = el("grade-avatares");
+  grade.innerHTML = "";
+  AVATARES.forEach((avatarDef) => {
+    const cartao = document.createElement("div");
+    cartao.className = "cartao-avatar";
+    cartao.dataset.avatarId = avatarDef.id;
+
+    const canvas = document.createElement("canvas");
+    desenharAvatarPixelArt(canvas, avatarDef.grade, paletaDoAvatar(avatarDef), 8);
+
+    const nome = document.createElement("div");
+    nome.className = "avatar-nome";
+    nome.textContent = avatarDef.nome;
+
+    const desc = document.createElement("div");
+    desc.className = "avatar-desc";
+    desc.textContent = avatarDef.descricao;
+
+    cartao.append(canvas, nome, desc);
+    cartao.addEventListener("click", () => {
+      selecaoTemp.avatarId = avatarDef.id;
+      document.querySelectorAll(".cartao-avatar").forEach((c) => c.classList.remove("selecionado"));
+      cartao.classList.add("selecionado");
+      atualizarBotaoComecar();
+    });
+
+    grade.appendChild(cartao);
+  });
+}
+
+function marcarSelecaoAtual() {
+  document.querySelectorAll(".cartao-avatar").forEach((c) => {
+    c.classList.toggle("selecionado", c.dataset.avatarId === selecaoTemp.avatarId);
+  });
+  el("pilula-azul").classList.toggle("selecionada", selecaoTemp.modo === "azul");
+  el("pilula-vermelha").classList.toggle("selecionada", selecaoTemp.modo === "vermelho");
+  atualizarBotaoComecar();
+}
+
+function atualizarBotaoComecar() {
+  el("btn-comecar-jornada").disabled = !(selecaoTemp.avatarId && selecaoTemp.modo);
+}
+
+function abrirTelaSelecao() {
+  selecaoTemp = { avatarId: progresso.avatarId, modo: progresso.modoPilula };
+  marcarSelecaoAtual();
+  esconder("card-questao");
+  mostrar("tela-selecao");
+}
+
+function confirmarSelecao() {
+  progresso.avatarId = selecaoTemp.avatarId;
+  progresso.modoPilula = selecaoTemp.modo;
+  salvarProgresso(progresso);
+  esconder("tela-selecao");
+  mostrar("card-questao");
+  renderQuestao();
+}
+
+function configurarTelaSelecao() {
+  montarCartoesAvatar();
+
+  el("pilula-azul").addEventListener("click", () => {
+    selecaoTemp.modo = "azul";
+    marcarSelecaoAtual();
+  });
+  el("pilula-vermelha").addEventListener("click", () => {
+    selecaoTemp.modo = "vermelho";
+    marcarSelecaoAtual();
+  });
+  el("btn-comecar-jornada").addEventListener("click", confirmarSelecao);
+  el("btn-trocar-config").addEventListener("click", abrirTelaSelecao);
+}
+
 // ---------- Inicialização ----------
 async function iniciar() {
   TODAS_QUESTOES = await carregarQuestoes();
@@ -320,11 +498,19 @@ async function iniciar() {
 
   esconder("carregando-pyodide");
   mostrar("conteudo-questao");
+  configurarTelaSelecao();
 
-  renderQuestao();
+  if (!progresso.avatarId || !progresso.modoPilula) {
+    mostrar("tela-selecao");
+    esconder("card-questao");
+  } else {
+    mostrar("card-questao");
+    renderQuestao();
+  }
 
   el("btn-enviar").addEventListener("click", enviarResposta);
   el("btn-proxima").addEventListener("click", irParaProximaQuestao);
+  el("btn-revelar-hardcore").addEventListener("click", () => revelarSolucaoHardcore(questaoAtual()));
   el("btn-tentar-de-novo").addEventListener("click", () => {
     esconder("area-solucao");
     el("btn-enviar").disabled = false;

@@ -60,15 +60,21 @@
         {
           "id": 4,
           "tipo": "codigo",
-          "enunciado": "Variáveis guardam valores para usar depois. Em Python, não é preciso declarar o tipo.\n\nCrie uma variável chamada nome com o valor \"Ana\" e depois imprima essa variável.",
+          "enunciado": "Variáveis guardam valores para usar depois. Em Python, não é preciso declarar o tipo.\n\nCrie uma variável chamada nome com o valor \"Ana\" e depois imprima essa variável (ou seja, o print deve usar a variável nome, e não o texto \"Ana\" digitado direto).",
           "codigo_inicial": "",
-          "validacao": { "tipo": "saida", "esperado": "Ana" },
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "Ana",
+            "regex_obrigatorio": ["print\\s*\\(\\s*nome\\s*\\)"],
+            "regex_proibido": ["print\\s*\\(\\s*[\"']Ana[\"']\\s*\\)"],
+            "mensagem_regex": "A saída até bateu, mas o enunciado pediu pra imprimir a variável (print(nome)), não o texto \"Ana\" direto no print()."
+          },
           "dicas": [
             "Atribuição em Python usa o sinal de igual: variavel = valor",
-            "Depois de criar a variável, use print(nome) para exibi-la.",
+            "Depois de criar a variável, use print(nome) — com o nome da variável dentro do print, sem aspas.",
             "Seu código deve ter duas linhas: nome = \"Ana\" e print(nome)"
           ],
-          "explicacao": "Criar uma variável em Python é simplesmente nome = \"Ana\". Diferente de outras linguagens, você não precisa escrever o tipo (como string nome). O Python identifica o tipo automaticamente pelo valor atribuído — isso é chamado de tipagem dinâmica.",
+          "explicacao": "Criar uma variável em Python é simplesmente nome = \"Ana\". Diferente de outras linguagens, você não precisa escrever o tipo (como string nome). O Python identifica o tipo automaticamente pelo valor atribuído — isso é chamado de tipagem dinâmica. O importante aqui é imprimir a variável (print(nome)), e não o valor digitado direto — mesmo que o resultado na tela pareça igual, são coisas diferentes: uma referencia a variável, a outra ignora ela.",
           "solucao": "nome = \"Ana\"\nprint(nome)",
           "xp": 10
         },
@@ -272,7 +278,7 @@
         {
           "id": 16,
           "tipo": "codigo",
-          "enunciado": "Os operadores lógicos and, or e not combinam condições. Imprima o resultado de: True and False",
+          "enunciado": "Os operadores lógicos and, or e not combinam condições.\n\nSem usar if e sem criar nenhuma condição nova: apenas peça pro Python calcular e mostrar o resultado da expressão lógica True and False, imprimindo essa expressão diretamente.",
           "codigo_inicial": "",
           "validacao": { "tipo": "saida", "esperado": "False" },
           "dicas": [

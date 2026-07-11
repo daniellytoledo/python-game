@@ -36,10 +36,17 @@ pyquest/
 ## Status atual
 
 - ✅ Motor do jogo completo (Pyodide, XP, barra de progresso, dicas, solução, export/import).
+- ✅ Tela inicial de seleção: 3 avatares originais em pixel art (O Códex, A Guardiã, O Mentor) + escolha de modo via pílula azul/vermelha.
+- ✅ **Pílula azul (guiado)**: dicas normais após 3 erros, resolução automática após 8, sem perder XP ao errar.
+- ✅ **Pílula vermelha (hardcore)**: sem dicas, resolução só aparece se o jogador pedir explicitamente (abrindo mão do XP da questão), perde XP a cada erro, mas ganha XP em dobro ao acertar.
 - ✅ Nível **Fácil**: 29 de 100 questões prontas, cobrindo do `print()` até laços `while`.
 - 🔜 Completar as 100 questões do nível fácil.
 - 🔜 Níveis Médio e Difícil (atualmente aparecem bloqueados na interface).
 - 🔜 Jogos futuros: Python para Análise de Dados, SQL (já com espaço reservado na home).
+
+## Sobre os avatares
+
+Os 3 avatares (`games/python-basico/avatars.js`) são desenhos pixel art **originais**, inspirados na estética "óculos escuros + casaco longo" do gênero cyberpunk — eles não reproduzem os personagens do filme Matrix, para evitar qualquer questão de direitos autorais da Warner Bros. sobre esses personagens específicos.
 
 ## Regras do jogo (nível fácil)
 
