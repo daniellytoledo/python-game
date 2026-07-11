@@ -4,7 +4,14 @@ const CHAVE_PROGRESSO = "pyquest_progresso_python_basico";
 const LIMITE_TENTATIVAS_DICA = 3;
 const LIMITE_TENTATIVAS_SOLUCAO = 8;
 
-let TODAS_QUESTOES = []; // achatado: [{...questao, modulo: "Nome do módulo"}]
+// Ordem dos níveis e de qual arquivo cada um carrega as questões.
+const NIVEIS = [
+  { id: "facil", arquivo: "questoes.json", nomeExibicao: "Fácil" },
+  { id: "medio", arquivo: "questoes-medio.json", nomeExibicao: "Médio" },
+  { id: "dificil", arquivo: null, nomeExibicao: "Difícil" }, // ainda não implementado
+];
+
+let QUESTOES_POR_NIVEL = {}; // { facil: [...], medio: [...] }
 let pyodideInstance = null;
 
 let estadoAtual = {
@@ -13,6 +20,7 @@ let estadoAtual = {
   indiceDica: 0,
   resolvida: false,
   mostrandoSolucao: false,
+  abriuMaoDoXP: false,
 };
 
 // ---------- Elementos ----------
@@ -21,8 +29,18 @@ const mostrar = (id) => el(id).classList.remove("oculto");
 const esconder = (id) => el(id).classList.add("oculto");
 
 // ---------- Progresso (localStorage) ----------
+function estadoNivelPadrao() {
+  return { indiceAtual: 0, respondidas: {} };
+}
+
 function progressoPadrao() {
-  return { xp: 0, indiceAtual: 0, respondidas: {}, avatarId: null, modoPilula: null };
+  return {
+    xp: 0,
+    avatarId: null,
+    modoPilula: null,
+    nivelAtual: "facil",
+    niveis: { facil: estadoNivelPadrao(), medio: estadoNivelPadrao() },
+  };
 }
 
 function carregarProgresso() {
@@ -30,9 +48,24 @@ function carregarProgresso() {
     const bruto = localStorage.getItem(CHAVE_PROGRESSO);
     if (!bruto) return progressoPadrao();
     const parsed = JSON.parse(bruto);
-    if (typeof parsed.xp !== "number" || typeof parsed.indiceAtual !== "number") {
-      return progressoPadrao();
+    if (typeof parsed.xp !== "number") return progressoPadrao();
+
+    // Migração de saves antigos (antes de existir suporte a múltiplos níveis)
+    if (!parsed.niveis) {
+      const migrado = progressoPadrao();
+      migrado.xp = parsed.xp;
+      migrado.avatarId = parsed.avatarId || null;
+      migrado.modoPilula = parsed.modoPilula || null;
+      migrado.niveis.facil = {
+        indiceAtual: parsed.indiceAtual || 0,
+        respondidas: parsed.respondidas || {},
+      };
+      return migrado;
     }
+
+    // Garante que níveis novos (ex: medio) existam mesmo em saves mais antigos
+    if (!parsed.niveis.medio) parsed.niveis.medio = estadoNivelPadrao();
+    if (!parsed.nivelAtual) parsed.nivelAtual = "facil";
     return parsed;
   } catch (e) {
     return progressoPadrao();
@@ -60,8 +93,10 @@ function ehModoHardcore() {
 }
 
 // ---------- Carregar questões ----------
-async function carregarQuestoes() {
-  const resp = await fetch("questoes.json");
+async function carregarQuestoesDoNivel(nivelId) {
+  const nivel = NIVEIS.find((n) => n.id === nivelId);
+  if (!nivel || !nivel.arquivo) return [];
+  const resp = await fetch(nivel.arquivo);
   const dados = await resp.json();
   const achatado = [];
   dados.modulos.forEach((modulo) => {
@@ -70,6 +105,21 @@ async function carregarQuestoes() {
     });
   });
   return achatado;
+}
+
+function questoesDoNivelAtual() {
+  return QUESTOES_POR_NIVEL[progresso.nivelAtual] || [];
+}
+
+function estadoDoNivelAtual() {
+  return progresso.niveis[progresso.nivelAtual];
+}
+
+function nivelConcluido(nivelId) {
+  const questoes = QUESTOES_POR_NIVEL[nivelId];
+  const estadoNivel = progresso.niveis[nivelId];
+  if (!questoes || questoes.length === 0 || !estadoNivel) return false;
+  return questoes.every((q) => estadoNivel.respondidas[q.id] && estadoNivel.respondidas[q.id].resolvida);
 }
 
 // ---------- Pyodide ----------
@@ -92,12 +142,34 @@ async function executarPython(codigo) {
 
 // ---------- Render ----------
 function questaoAtual() {
-  return TODAS_QUESTOES[progresso.indiceAtual];
+  return questoesDoNivelAtual()[estadoDoNivelAtual().indiceAtual];
+}
+
+function atualizarAbasDeNivel() {
+  document.querySelectorAll(".nivel").forEach((tab) => {
+    const nivelId = tab.dataset.nivel;
+    const desbloqueado =
+      nivelId === "facil" ||
+      (nivelId === "medio" && nivelConcluido("facil")) ||
+      (nivelId === "dificil" && nivelConcluido("medio"));
+    const implementado = NIVEIS.find((n) => n.id === nivelId).arquivo !== null;
+
+    tab.classList.toggle("ativo", nivelId === progresso.nivelAtual);
+    tab.classList.toggle("bloqueado", !desbloqueado || !implementado);
+
+    if (!implementado) {
+      tab.title = "Em desenvolvimento";
+    } else if (!desbloqueado) {
+      tab.title = "Complete o nível anterior para desbloquear";
+    } else {
+      tab.title = "";
+    }
+  });
 }
 
 function atualizarBarraProgresso() {
-  const total = TODAS_QUESTOES.length;
-  const atual = progresso.indiceAtual;
+  const total = questoesDoNivelAtual().length;
+  const atual = estadoDoNivelAtual().indiceAtual;
   const pct = total > 0 ? Math.min(100, (atual / total) * 100) : 0;
   el("barra-preenchida").style.width = pct + "%";
   el("personagem-progresso").style.left = pct + "%";
@@ -106,6 +178,7 @@ function atualizarBarraProgresso() {
   const q = questaoAtual();
   el("modulo-atual").textContent = q ? q.modulo : "Concluído!";
   el("xp-valor").textContent = progresso.xp;
+  atualizarAbasDeNivel();
 }
 
 function limparAreasDeResultado() {
@@ -119,8 +192,32 @@ function limparAreasDeResultado() {
   el("btn-enviar").disabled = false;
   const consoleEl = el("console-conteudo");
   if (consoleEl) {
-    consoleEl.textContent = 'Clique em "Executar & Enviar" para rodar seu código aqui.';
+    consoleEl.textContent = 'Clique em "Executar" para rodar seu código aqui.';
     consoleEl.className = "console-conteudo vazio";
+  }
+}
+
+function telaDeConclusao() {
+  const nivelId = progresso.nivelAtual;
+  const proximo = NIVEIS[NIVEIS.findIndex((n) => n.id === nivelId) + 1];
+  const proximoDisponivel = proximo && proximo.arquivo !== null;
+
+  const botaoProximo = proximoDisponivel
+    ? `<button class="btn btn-primary" id="btn-ir-proximo-nivel" data-proximo="${proximo.id}">▶ Ir para o nível ${proximo.nomeExibicao}</button>`
+    : `<button class="btn" disabled title="Em desenvolvimento">▶ Próximo nível (em breve)</button>`;
+
+  el("conteudo-questao").innerHTML = `
+    <div class="tela-conclusao">
+      <div class="titulo-conclusao">🎉 Nível ${NIVEIS.find((n) => n.id === nivelId).nomeExibicao} concluído!</div>
+      <p class="subtitulo-conclusao">Você resolveu todas as questões disponíveis desse nível.</p>
+      <div class="acoes-conclusao">
+        <a href="../../index.html" class="btn btn-primary">🏠 Voltar para a Home</a>
+        ${botaoProximo}
+      </div>
+    </div>`;
+
+  if (proximoDisponivel) {
+    el("btn-ir-proximo-nivel").addEventListener("click", () => trocarNivel(proximo.id));
   }
 }
 
@@ -128,25 +225,18 @@ function renderQuestao() {
   const q = questaoAtual();
 
   if (!q) {
-    // Acabaram as questões do nível fácil
-    el("conteudo-questao").innerHTML = `
-      <div class="tela-conclusao">
-        <div class="titulo-conclusao">🎉 Nível Fácil concluído!</div>
-        <p class="subtitulo-conclusao">Você resolveu todas as questões disponíveis por enquanto. O nível médio ainda está sendo preparado.</p>
-        <div class="acoes-conclusao">
-          <a href="../../index.html" class="btn btn-primary">🏠 Voltar para a Home</a>
-          <button class="btn" disabled title="Em desenvolvimento">▶ Modo Médio (em breve)</button>
-        </div>
-      </div>`;
+    telaDeConclusao();
     atualizarBarraProgresso();
     return;
   }
 
+  const respondidasNivel = estadoDoNivelAtual().respondidas;
+
   estadoAtual = {
-    indice: progresso.indiceAtual,
-    tentativasErradas: (progresso.respondidas[q.id] && progresso.respondidas[q.id].tentativas) || 0,
+    indice: estadoDoNivelAtual().indiceAtual,
+    tentativasErradas: (respondidasNivel[q.id] && respondidasNivel[q.id].tentativas) || 0,
     indiceDica: 0,
-    resolvida: (progresso.respondidas[q.id] && progresso.respondidas[q.id].resolvida) || false,
+    resolvida: (respondidasNivel[q.id] && respondidasNivel[q.id].resolvida) || false,
     mostrandoSolucao: false,
     abriuMaoDoXP: false,
   };
@@ -159,10 +249,12 @@ function renderQuestao() {
 
   if (q.tipo === "codigo") {
     mostrar("area-codigo");
+    mostrar("btn-executar");
     esconder("area-multipla-escolha");
     el("editor-codigo").value = q.codigo_inicial || "";
   } else {
     esconder("area-codigo");
+    esconder("btn-executar");
     mostrar("area-multipla-escolha");
     const container = el("area-multipla-escolha");
     container.innerHTML = "";
@@ -203,6 +295,23 @@ function atualizarConsole(texto, ehErro) {
   if (!consoleEl) return;
   consoleEl.textContent = texto && texto.length > 0 ? texto : "(o código rodou sem imprimir nada)";
   consoleEl.className = "console-conteudo" + (ehErro ? " erro-saida" : "");
+}
+
+// Executa o código só pra ver o resultado, sem contar como tentativa/envio.
+async function executarSomente() {
+  const q = questaoAtual();
+  if (!q || q.tipo !== "codigo") return;
+
+  el("btn-executar").disabled = true;
+  const codigoUsuario = el("editor-codigo").value;
+  const resultado = await executarPython(codigoUsuario);
+
+  if (!resultado.ok) {
+    atualizarConsole(resultado.erro.split("\n").slice(-4).join("\n"), true);
+  } else {
+    atualizarConsole(resultado.saida.replace(/\n$/, ""), false);
+  }
+  el("btn-executar").disabled = false;
 }
 
 // ---------- Animação de XP flutuante ----------
@@ -254,8 +363,6 @@ async function enviarResposta() {
       if (!acertou) {
         mensagemErro = "A saída não bateu com o esperado.";
       } else {
-        // Checagens extras: garantem que o enunciado foi seguido de verdade,
-        // não só que a saída bateu por coincidência (ex: valor "chumbado" no código).
         const obrigatorios = q.validacao.regex_obrigatorio || [];
         const proibidos = q.validacao.regex_proibido || [];
 
@@ -301,7 +408,6 @@ async function enviarResposta() {
     el("btn-enviar").disabled = false;
 
     if (ehModoHardcore()) {
-      // Modo hardcore: nunca mostra dica nem revela a solução sozinho.
       if (estadoAtual.tentativasErradas >= LIMITE_TENTATIVAS_SOLUCAO) {
         mostrar("btn-revelar-hardcore");
       }
@@ -316,16 +422,18 @@ async function enviarResposta() {
 }
 
 function salvarTentativas(q) {
-  if (!progresso.respondidas[q.id]) progresso.respondidas[q.id] = { tentativas: 0, resolvida: false };
-  progresso.respondidas[q.id].tentativas = estadoAtual.tentativasErradas;
+  const respondidasNivel = estadoDoNivelAtual().respondidas;
+  if (!respondidasNivel[q.id]) respondidasNivel[q.id] = { tentativas: 0, resolvida: false };
+  respondidasNivel[q.id].tentativas = estadoAtual.tentativasErradas;
   salvarProgresso(progresso);
 }
 
 function marcarComoResolvida(q) {
   estadoAtual.resolvida = true;
-  const jaResolvida = progresso.respondidas[q.id] && progresso.respondidas[q.id].resolvida;
-  if (!progresso.respondidas[q.id]) progresso.respondidas[q.id] = { tentativas: 0, resolvida: false };
-  progresso.respondidas[q.id].resolvida = true;
+  const respondidasNivel = estadoDoNivelAtual().respondidas;
+  const jaResolvida = respondidasNivel[q.id] && respondidasNivel[q.id].resolvida;
+  if (!respondidasNivel[q.id]) respondidasNivel[q.id] = { tentativas: 0, resolvida: false };
+  respondidasNivel[q.id].resolvida = true;
   if (!jaResolvida && !estadoAtual.abriuMaoDoXP) {
     const xpGanho = ehModoHardcore() ? q.xp * 2 : q.xp;
     progresso.xp += xpGanho;
@@ -357,7 +465,7 @@ function revelarSolucaoHardcore(q) {
   estadoAtual.abriuMaoDoXP = true;
   esconder("btn-revelar-hardcore");
   mostrarSolucao(q);
-  el("btn-enviar").disabled = false; // no hardcore, ele ainda pode tentar digitar e enviar por conta própria
+  el("btn-enviar").disabled = false;
 }
 
 function mostrarExplicacao(q) {
@@ -368,7 +476,16 @@ function mostrarExplicacao(q) {
 }
 
 function irParaProximaQuestao() {
-  progresso.indiceAtual++;
+  estadoDoNivelAtual().indiceAtual++;
+  salvarProgresso(progresso);
+  renderQuestao();
+}
+
+async function trocarNivel(nivelId) {
+  if (!QUESTOES_POR_NIVEL[nivelId]) {
+    QUESTOES_POR_NIVEL[nivelId] = await carregarQuestoesDoNivel(nivelId);
+  }
+  progresso.nivelAtual = nivelId;
   salvarProgresso(progresso);
   renderQuestao();
 }
@@ -391,11 +508,13 @@ function importarProgresso(arquivo) {
   leitor.onload = (e) => {
     try {
       const dados = JSON.parse(e.target.result);
-      if (typeof dados.xp !== "number" || typeof dados.indiceAtual !== "number") {
+      if (typeof dados.xp !== "number") {
         alert("Arquivo de progresso inválido.");
         return;
       }
       progresso = dados;
+      if (!progresso.niveis) progresso.niveis = { facil: estadoNivelPadrao(), medio: estadoNivelPadrao() };
+      if (!progresso.nivelAtual) progresso.nivelAtual = "facil";
       salvarProgresso(progresso);
       renderQuestao();
       alert("Progresso carregado com sucesso!");
@@ -408,13 +527,18 @@ function importarProgresso(arquivo) {
 
 function reiniciarProgresso() {
   if (!confirm("Tem certeza que quer reiniciar todo o seu progresso nesse jogo? Essa ação não pode ser desfeita (a não ser que tenha um backup baixado).")) return;
+  const avatarId = progresso.avatarId;
+  const modoPilula = progresso.modoPilula;
   progresso = progressoPadrao();
+  progresso.avatarId = avatarId;
+  progresso.modoPilula = modoPilula;
   salvarProgresso(progresso);
   renderQuestao();
 }
 
 // ---------- Tela de seleção (avatar + pílula) ----------
 let selecaoTemp = { avatarId: null, modo: null };
+let selecaoViaConfig = false; // true quando aberta pela engrenagem (só troca a pílula)
 
 function montarCartoesAvatar() {
   const grade = el("grade-avatares");
@@ -457,12 +581,28 @@ function marcarSelecaoAtual() {
 }
 
 function atualizarBotaoComecar() {
-  el("btn-comecar-jornada").disabled = !(selecaoTemp.avatarId && selecaoTemp.modo);
+  const precisaAvatar = !selecaoViaConfig;
+  el("btn-comecar-jornada").disabled = !((precisaAvatar ? selecaoTemp.avatarId : true) && selecaoTemp.modo);
 }
 
-function abrirTelaSelecao() {
+function abrirTelaSelecao(viaConfig) {
+  selecaoViaConfig = !!viaConfig;
   selecaoTemp = { avatarId: progresso.avatarId, modo: progresso.modoPilula };
   marcarSelecaoAtual();
+
+  if (selecaoViaConfig) {
+    esconder("etapa-avatar");
+    el("titulo-tela-selecao").textContent = "Trocar de pílula";
+    el("titulo-etapa-pilula").textContent = "Escolha sua pílula";
+    el("btn-comecar-jornada").textContent = "Salvar";
+  } else {
+    mostrar("etapa-avatar");
+    el("titulo-tela-selecao").textContent = "Antes de entrar na Matrix...";
+    el("titulo-etapa-pilula").textContent = "2. Escolha sua pílula";
+    el("btn-comecar-jornada").textContent = "Começar jornada";
+  }
+
+  esconder("secao-progresso");
   esconder("card-questao");
   mostrar("tela-selecao");
 }
@@ -472,6 +612,7 @@ function confirmarSelecao() {
   progresso.modoPilula = selecaoTemp.modo;
   salvarProgresso(progresso);
   esconder("tela-selecao");
+  mostrar("secao-progresso");
   mostrar("card-questao");
   renderQuestao();
 }
@@ -488,12 +629,12 @@ function configurarTelaSelecao() {
     marcarSelecaoAtual();
   });
   el("btn-comecar-jornada").addEventListener("click", confirmarSelecao);
-  el("btn-trocar-config").addEventListener("click", abrirTelaSelecao);
+  el("btn-trocar-config").addEventListener("click", () => abrirTelaSelecao(true));
 }
 
 // ---------- Inicialização ----------
 async function iniciar() {
-  TODAS_QUESTOES = await carregarQuestoes();
+  QUESTOES_POR_NIVEL.facil = await carregarQuestoesDoNivel("facil");
   await iniciarPyodide();
 
   esconder("carregando-pyodide");
@@ -501,13 +642,17 @@ async function iniciar() {
   configurarTelaSelecao();
 
   if (!progresso.avatarId || !progresso.modoPilula) {
-    mostrar("tela-selecao");
-    esconder("card-questao");
+    abrirTelaSelecao(false);
   } else {
+    if (!QUESTOES_POR_NIVEL[progresso.nivelAtual]) {
+      QUESTOES_POR_NIVEL[progresso.nivelAtual] = await carregarQuestoesDoNivel(progresso.nivelAtual);
+    }
+    mostrar("secao-progresso");
     mostrar("card-questao");
     renderQuestao();
   }
 
+  el("btn-executar").addEventListener("click", executarSomente);
   el("btn-enviar").addEventListener("click", enviarResposta);
   el("btn-proxima").addEventListener("click", irParaProximaQuestao);
   el("btn-revelar-hardcore").addEventListener("click", () => revelarSolucaoHardcore(questaoAtual()));
@@ -523,7 +668,13 @@ async function iniciar() {
     e.target.value = "";
   });
 
-  // Enviar com Ctrl+Enter dentro do editor de código
+  document.querySelectorAll(".nivel").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (tab.classList.contains("bloqueado")) return;
+      trocarNivel(tab.dataset.nivel);
+    });
+  });
+
   el("editor-codigo").addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       e.preventDefault();

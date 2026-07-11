@@ -1,0 +1,543 @@
+{
+  "modo": "medio",
+  "modulos": [
+    {
+      "nome": "Funções (def, parâmetros e retorno)",
+      "questoes": [
+        {
+          "id": 101,
+          "tipo": "codigo",
+          "enunciado": "Funções organizam código reutilizável. Crie uma função chamada saudacao que recebe um parâmetro nome e RETORNA (não imprime dentro da função) a string \"Olá, \" seguida do nome.\n\nFora da função, chame saudacao(\"Ana\"), guarde o retorno em uma variável, e imprima essa variável.",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "Olá, Ana",
+            "regex_obrigatorio": ["def\\s+saudacao\\s*\\(", "return\\s+"],
+            "regex_proibido": ["print\\s*\\(\\s*[\"']Ol[aá], Ana[\"']\\s*\\)"],
+            "mensagem_regex": "A saída até bateu, mas o enunciado pediu uma função com return, não um print direto do texto."
+          },
+          "dicas": [
+            "Uma função começa com def nome_da_funcao(parametros):",
+            "Dentro da função, use return valor para devolver o resultado (diferente de print, que só exibe).",
+            "def saudacao(nome): \\n     return \"Olá, \" + nome \\n\\n resultado = saudacao(\"Ana\") \\n print(resultado)"
+          ],
+          "explicacao": "def cria uma função. O parâmetro (nome) é uma variável local que recebe o valor passado na chamada. return devolve um valor pra quem chamou a função — diferente de print, que apenas exibe na tela e não devolve nada utilizável depois.",
+          "solucao": "def saudacao(nome):\n    return \"Olá, \" + nome\n\nresultado = saudacao(\"Ana\")\nprint(resultado)",
+          "xp": 20
+        },
+        {
+          "id": 102,
+          "tipo": "teorica",
+          "enunciado": "O que uma função Python retorna se ela não tiver nenhum return explícito no seu código?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": ["Um erro de execução", "O número 0", "None", "Uma string vazia \"\""],
+            "esperado": 2
+          },
+          "dicas": [
+            "Toda função em Python sempre retorna algo, mesmo sem você pedir.",
+            "Esse valor padrão representa \"nenhum valor\".",
+            "A resposta é None."
+          ],
+          "explicacao": "Se uma função não tem return, ou tem um return sozinho (sem valor), ela retorna None automaticamente. Isso é diferente de não retornar nada — None é um valor de verdade, só que representa ausência de valor.",
+          "solucao": "def teste():\n    pass\n\nprint(teste())  # None",
+          "xp": 15
+        },
+        {
+          "id": 103,
+          "tipo": "codigo",
+          "enunciado": "Crie uma função dobro(x) que retorna x multiplicado por 2. Chame dobro(7) e imprima o resultado.",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "14",
+            "regex_obrigatorio": ["def\\s+dobro\\s*\\(", "return"]
+          },
+          "dicas": [
+            "def dobro(x): e dentro dela, return x * 2",
+            "Depois, chame a função e imprima o retorno: print(dobro(7))",
+            "def dobro(x): \\n     return x * 2 \\n print(dobro(7))"
+          ],
+          "explicacao": "Funções com parâmetros recebem valores diferentes a cada chamada. Aqui, x assume o valor 7 quando chamamos dobro(7), e a função devolve 7 * 2.",
+          "solucao": "def dobro(x):\n    return x * 2\n\nprint(dobro(7))",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Parâmetros padrão e nomeados",
+      "questoes": [
+        {
+          "id": 104,
+          "tipo": "codigo",
+          "enunciado": "Parâmetros podem ter um valor padrão, usado quando quem chama a função não informa esse argumento.\n\nCrie uma função potencia(base, expoente=2) que retorna base elevado a expoente (use **). Chame a função passando só a base (potencia(5)), deixando o expoente usar o padrão, e imprima o resultado.",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "25",
+            "regex_obrigatorio": ["def\\s+potencia\\s*\\(\\s*base\\s*,\\s*expoente\\s*=\\s*2\\s*\\)"]
+          },
+          "dicas": [
+            "O valor padrão vai direto na definição: def potencia(base, expoente=2):",
+            "Dentro da função, retorne base ** expoente.",
+            "Chame só com potencia(5) — o expoente assume 2 automaticamente."
+          ],
+          "explicacao": "Parâmetros com valor padrão (expoente=2) tornam esse argumento opcional. Se quem chama não informar, o padrão é usado; se informar (ex: potencia(5, 3)), o valor informado sobrescreve o padrão.",
+          "solucao": "def potencia(base, expoente=2):\n    return base ** expoente\n\nprint(potencia(5))",
+          "xp": 20
+        },
+        {
+          "id": 105,
+          "tipo": "teorica",
+          "enunciado": "Dada a função def calcular(a, b=10):, qual chamada abaixo é válida?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": ["calcular()", "calcular(5)", "calcular(b=5)", "calcular(a=5, a=6)"],
+            "esperado": 1
+          },
+          "dicas": [
+            "a não tem valor padrão, então precisa ser informado sempre.",
+            "b já tem valor padrão (10), então é opcional.",
+            "calcular(5) informa a=5 e deixa b usar o padrão — é a única chamada válida aqui."
+          ],
+          "explicacao": "a é obrigatório (não tem valor padrão), enquanto b é opcional. calcular() falha por faltar a. calcular(b=5) falha pelo mesmo motivo. calcular(a=5, a=6) é erro de sintaxe (argumento repetido). calcular(5) funciona: a=5, b=10.",
+          "solucao": "def calcular(a, b=10):\n    return a + b\n\nprint(calcular(5))  # 15",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "f-strings e formatação",
+      "questoes": [
+        {
+          "id": 106,
+          "tipo": "codigo",
+          "enunciado": "f-strings permitem inserir variáveis direto dentro de um texto, usando {}.\n\nCrie as variáveis nome = \"Bruno\" e idade = 30, e usando f-string, imprima exatamente: Bruno tem 30 anos",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "Bruno tem 30 anos",
+            "regex_obrigatorio": ["f[\"']"],
+            "regex_proibido": ["print\\s*\\(\\s*[\"']Bruno tem 30 anos[\"']\\s*\\)"],
+            "mensagem_regex": "A saída até bateu, mas o enunciado pediu pra usar f-string com as variáveis, não o texto pronto no print."
+          },
+          "dicas": [
+            "f-strings começam com f antes das aspas: f\"texto {variavel}\"",
+            "Coloque as variáveis nome e idade dentro de chaves {} no meio do texto.",
+            "print(f\"{nome} tem {idade} anos\")"
+          ],
+          "explicacao": "f-strings (f\"...\") permitem inserir o valor de qualquer variável ou expressão diretamente dentro do texto, usando chaves {}. É uma forma mais legível de montar strings do que concatenar com +.",
+          "solucao": "nome = \"Bruno\"\nidade = 30\nprint(f\"{nome} tem {idade} anos\")",
+          "xp": 20
+        },
+        {
+          "id": 107,
+          "tipo": "teorica",
+          "enunciado": "Qual é a forma correta de f-string para inserir o valor da variável x dentro de um texto?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": ["f\"Valor: {x}\"", "\"Valor: {x}\"", "f\"Valor: (x)\"", "x.format(\"Valor\")"],
+            "esperado": 0
+          },
+          "dicas": [
+            "Precisa do f antes das aspas de abertura.",
+            "A variável vai entre chaves {}, não parênteses.",
+            "A forma correta é f\"Valor: {x}\""
+          ],
+          "explicacao": "Sem o f antes das aspas, Python trata {x} como texto literal, não como a variável x. E o par certo pra inserir valores é chaves {}, não parênteses.",
+          "solucao": "x = 10\nprint(f\"Valor: {x}\")",
+          "xp": 10
+        },
+        {
+          "id": 108,
+          "tipo": "codigo",
+          "enunciado": "f-strings também formatam números. Crie a variável pi = 3.14159 e, usando f-string com formatação de 2 casas decimais, imprima exatamente: 3.14",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "3.14",
+            "regex_obrigatorio": ["\\{\\s*pi\\s*:\\s*\\.2f\\s*\\}"]
+          },
+          "dicas": [
+            "Dentro da f-string, depois da variável, use dois pontos e o formato: {pi:.2f}",
+            ".2f significa \"float com 2 casas decimais\".",
+            "print(f\"{pi:.2f}\")"
+          ],
+          "explicacao": "Depois do nome da variável dentro das chaves, : introduz uma especificação de formato. .2f trunca/arredonda o número pra 2 casas decimais, tratando-o como float. Esse é o jeito mais comum de formatar números em f-strings.",
+          "solucao": "pi = 3.14159\nprint(f\"{pi:.2f}\")",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "nome": "Dicionários",
+      "questoes": [
+        {
+          "id": 109,
+          "tipo": "codigo",
+          "enunciado": "Dicionários guardam pares chave-valor. Crie um dicionário aluno com as chaves \"nome\" (valor \"Carla\") e \"nota\" (valor 9.5). Depois, imprima apenas o valor da chave \"nome\" (acessando pelo dicionário, não digitando \"Carla\" direto).",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "Carla",
+            "regex_obrigatorio": ["aluno\\s*\\[\\s*[\"']nome[\"']\\s*\\]"],
+            "regex_proibido": ["print\\s*\\(\\s*[\"']Carla[\"']\\s*\\)"],
+            "mensagem_regex": "A saída até bateu, mas o enunciado pediu pra acessar o valor pela chave do dicionário (aluno[\"nome\"])."
+          },
+          "dicas": [
+            "Dicionários usam chaves {}: aluno = {\"nome\": \"Carla\", \"nota\": 9.5}",
+            "Pra acessar um valor, use colchetes com o nome da chave: aluno[\"nome\"]",
+            "print(aluno[\"nome\"])"
+          ],
+          "explicacao": "Um dicionário associa cada chave a um valor. Diferente de listas (que usam posição/índice numérico), dicionários usam uma chave (geralmente texto) pra acessar o valor correspondente: aluno[\"nome\"] busca o valor guardado sob a chave \"nome\".",
+          "solucao": "aluno = {\"nome\": \"Carla\", \"nota\": 9.5}\nprint(aluno[\"nome\"])",
+          "xp": 20
+        },
+        {
+          "id": 110,
+          "tipo": "codigo",
+          "enunciado": "Dado o dicionário dados = {\"nome\": \"Léo\"}, adicione uma nova chave \"idade\" com valor 20, e depois imprima o dicionário completo.",
+          "codigo_inicial": "dados = {\"nome\": \"Léo\"}\n",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "{'nome': 'Léo', 'idade': 20}",
+            "regex_obrigatorio": ["dados\\s*\\[\\s*[\"']idade[\"']\\s*\\]\\s*=\\s*20"]
+          },
+          "dicas": [
+            "Pra adicionar uma chave nova, basta atribuir um valor a ela: dados[\"idade\"] = 20",
+            "Não precisa recriar o dicionário inteiro — só adiciona a chave nova.",
+            "dados[\"idade\"] = 20 \\n print(dados)"
+          ],
+          "explicacao": "Diferente de listas com tamanho mais rígido, dicionários aceitam novas chaves a qualquer momento: basta atribuir dicionario[\"chave_nova\"] = valor. Isso adiciona a chave se ela não existir, ou atualiza o valor se já existir.",
+          "solucao": "dados = {\"nome\": \"Léo\"}\ndados[\"idade\"] = 20\nprint(dados)",
+          "xp": 20
+        },
+        {
+          "id": 111,
+          "tipo": "teorica",
+          "enunciado": "O que o método .get(\"chave\") faz de diferente de dicionario[\"chave\"], quando essa chave NÃO existe no dicionário?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": [
+              "Ambos geram erro do mesmo jeito",
+              ".get() gera erro, e os colchetes retornam None",
+              "Os colchetes geram erro (KeyError), e .get() retorna None por padrão",
+              "Não existe diferença nenhuma entre os dois"
+            ],
+            "esperado": 2
+          },
+          "dicas": [
+            "Colchetes ([]) são mais \"rígidos\" quando a chave não existe.",
+            ".get() foi feito pra ser uma forma segura de acessar, sem quebrar o programa.",
+            "A resposta certa é: colchetes dão erro, .get() retorna None."
+          ],
+          "explicacao": "dicionario[\"chave_inexistente\"] lança um KeyError, interrompendo o programa se não for tratado. Já dicionario.get(\"chave_inexistente\") retorna None (ou um valor padrão, se você passar um segundo argumento: .get(\"chave\", \"padrão\")), sem quebrar a execução.",
+          "solucao": "dados = {\"nome\": \"Léo\"}\nprint(dados.get(\"idade\"))       # None\nprint(dados.get(\"idade\", 0))    # 0 (valor padrão informado)",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Tuplas",
+      "questoes": [
+        {
+          "id": 112,
+          "tipo": "codigo",
+          "enunciado": "Tuplas são parecidas com listas, mas imutáveis (não podem ser alteradas depois de criadas). Crie uma tupla coordenadas = (10, 20) e imprima apenas o segundo valor dela.",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "20",
+            "regex_obrigatorio": ["coordenadas\\s*\\[\\s*1\\s*\\]"]
+          },
+          "dicas": [
+            "Tuplas usam parênteses: coordenadas = (10, 20)",
+            "O acesso por índice funciona igual lista: coordenadas[0], coordenadas[1]...",
+            "print(coordenadas[1])"
+          ],
+          "explicacao": "Tuplas são criadas com parênteses () e acessadas por índice, exatamente como listas. A diferença principal é que, depois de criada, uma tupla não pode ter seus valores alterados (nem adicionar, nem remover itens) — por isso são úteis pra dados que não devem mudar.",
+          "solucao": "coordenadas = (10, 20)\nprint(coordenadas[1])",
+          "xp": 15
+        },
+        {
+          "id": 113,
+          "tipo": "teorica",
+          "enunciado": "Qual é a principal diferença entre lista e tupla em Python?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": [
+              "Tupla só pode guardar números",
+              "Tupla é imutável (não muda depois de criada), lista é mutável",
+              "Lista é sempre mais rápida de acessar",
+              "Não existe diferença real entre as duas"
+            ],
+            "esperado": 1
+          },
+          "dicas": [
+            "Pense no que acontece se você tentar fazer tupla[0] = 5.",
+            "Uma das duas estruturas permite essa alteração, a outra não.",
+            "A resposta certa: tupla é imutável, lista é mutável."
+          ],
+          "explicacao": "Listas podem ser alteradas depois de criadas (adicionar, remover, mudar itens). Tuplas não — uma vez criada, seus valores são fixos. Isso torna tuplas úteis pra representar dados que não deveriam mudar (como coordenadas fixas ou configurações).",
+          "solucao": "coordenadas = (10, 20)\n# coordenadas[0] = 99  <- isso gera erro (TypeError), tuplas são imutáveis",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Sets (conjuntos)",
+      "questoes": [
+        {
+          "id": 114,
+          "tipo": "codigo",
+          "enunciado": "Sets guardam valores únicos, sem duplicatas. Crie um set numeros a partir da lista [1, 2, 2, 3, 3, 3] (usando a função set()) e imprima esse set.",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "{1, 2, 3}",
+            "regex_obrigatorio": ["set\\s*\\("]
+          },
+          "dicas": [
+            "A função set() transforma uma lista em conjunto, removendo duplicados automaticamente.",
+            "numeros = set([1, 2, 2, 3, 3, 3])",
+            "print(numeros)"
+          ],
+          "explicacao": "set() elimina automaticamente valores duplicados, mantendo só uma ocorrência de cada. Sets usam chaves {} na exibição (parecido com dicionário, mas sem pares chave-valor, só valores soltos).",
+          "solucao": "numeros = set([1, 2, 2, 3, 3, 3])\nprint(numeros)",
+          "xp": 20
+        },
+        {
+          "id": 115,
+          "tipo": "teorica",
+          "enunciado": "Por que sets não mantêm a ordem original de inserção dos elementos?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": [
+              "É um bug conhecido do Python",
+              "Sets são otimizados pra checar rapidamente se um item existe, não pra manter ordem",
+              "Sets sempre ordenam os elementos em ordem alfabética/numérica",
+              "Na verdade isso não é verdade, sets sempre mantêm a ordem"
+            ],
+            "esperado": 1
+          },
+          "dicas": [
+            "Sets usam uma estrutura interna parecida com a de dicionários, pensada pra busca rápida.",
+            "Isso tem uma troca: você ganha velocidade de busca, mas perde garantia de ordem.",
+            "A resposta certa fala sobre otimização pra checagem de existência."
+          ],
+          "explicacao": "Sets são implementados internamente de um jeito otimizado pra responder rápido perguntas como \"esse valor está aqui dentro?\". Esse ganho de performance tem como efeito colateral não preservar a ordem de inserção dos itens — por isso não se deve confiar na ordem ao iterar um set.",
+          "solucao": "numeros = set([3, 1, 2])\nprint(numeros)  # a ordem exibida pode não ser 3, 1, 2",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "List Comprehension",
+      "questoes": [
+        {
+          "id": 116,
+          "tipo": "codigo",
+          "enunciado": "List comprehension é uma forma compacta de criar listas a partir de um loop. Usando list comprehension (não um for tradicional com append), crie uma lista com o quadrado dos números de 1 a 5 e imprima essa lista. Resultado esperado: [1, 4, 9, 16, 25]",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "[1, 4, 9, 16, 25]",
+            "regex_obrigatorio": ["\\[[^\\]]*for[^\\]]*in[^\\]]*\\]"]
+          },
+          "dicas": [
+            "A sintaxe é: [expressao for variavel in sequencia]",
+            "Aqui, a expressão é n ** 2, e a sequência é range(1, 6).",
+            "quadrados = [n ** 2 for n in range(1, 6)] \\n print(quadrados)"
+          ],
+          "explicacao": "List comprehension condensa um for + append em uma única linha: [expressao for item in sequencia]. Ela cria uma lista nova aplicando a expressão a cada item da sequência original — mais compacta e, geralmente, mais rápida que o loop tradicional equivalente.",
+          "solucao": "quadrados = [n ** 2 for n in range(1, 6)]\nprint(quadrados)",
+          "xp": 25
+        },
+        {
+          "id": 117,
+          "tipo": "teorica",
+          "enunciado": "O que list comprehension faz, resumidamente?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": [
+              "Cria uma lista de forma mais compacta, geralmente a partir de um loop",
+              "Ordena uma lista automaticamente",
+              "Remove valores duplicados de uma lista",
+              "Transforma uma lista em um dicionário"
+            ],
+            "esperado": 0
+          },
+          "dicas": [
+            "Pense em [x for x in alguma_coisa] como um \"for resumido numa linha só\".",
+            "Ela sempre resulta numa lista nova.",
+            "A resposta é: cria lista de forma compacta."
+          ],
+          "explicacao": "List comprehension é essencialmente uma forma resumida de escrever um loop for que constrói uma lista nova, aplicando uma expressão (e, opcionalmente, um filtro com if) a cada elemento de uma sequência.",
+          "solucao": "pares = [n for n in range(10) if n % 2 == 0]\nprint(pares)  # [0, 2, 4, 6, 8]",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Tratamento de Exceções (try/except)",
+      "questoes": [
+        {
+          "id": 118,
+          "tipo": "codigo",
+          "enunciado": "try/except permite tratar erros sem quebrar o programa. Dentro de um bloco try, tente converter a string \"abc\" para inteiro (usando int()). No bloco except, imprima exatamente: Não foi possível converter",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "Não foi possível converter",
+            "regex_obrigatorio": ["try\\s*:", "except"]
+          },
+          "dicas": [
+            "A estrutura é: try: (bloco que pode falhar) e except: (bloco que roda se der erro)",
+            "Dentro do try, coloque int(\"abc\") — isso vai gerar um erro (ValueError).",
+            "try: \\n     int(\"abc\") \\n except: \\n     print(\"Não foi possível converter\")"
+          ],
+          "explicacao": "O bloco try executa um código que pode falhar. Se um erro acontecer ali dentro, o Python interrompe o try e pula direto pro except, executando o tratamento definido ali — em vez de travar o programa inteiro com um erro não tratado.",
+          "solucao": "try:\n    int(\"abc\")\nexcept:\n    print(\"Não foi possível converter\")",
+          "xp": 25
+        },
+        {
+          "id": 119,
+          "tipo": "teorica",
+          "enunciado": "Qual o principal objetivo de usar try/except em Python?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": [
+              "Deixar o código visualmente mais organizado",
+              "Evitar que o programa quebre quando um erro esperado acontece, tratando-o de forma controlada",
+              "Deixar o código mais rápido de executar",
+              "Substituir completamente o uso de if/else"
+            ],
+            "esperado": 1
+          },
+          "dicas": [
+            "Pense em situações como: converter texto do usuário pra número, abrir um arquivo que pode não existir, etc.",
+            "O objetivo é continuar rodando o programa mesmo quando algo dá errado.",
+            "A resposta fala em tratar erro de forma controlada, sem quebrar o programa."
+          ],
+          "explicacao": "try/except existe pra lidar com situações em que um erro é previsível (usuário digita algo inválido, arquivo não existe, conexão falha, etc.), permitindo que o programa reaja a esse erro de forma controlada, em vez de simplesmente travar com uma mensagem de erro não tratada.",
+          "solucao": "try:\n    idade = int(input(\"Idade: \"))\nexcept ValueError:\n    print(\"Digite um número válido\")",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Funções lambda",
+      "questoes": [
+        {
+          "id": 120,
+          "tipo": "codigo",
+          "enunciado": "lambda cria uma função anônima, curta, geralmente usada em uma única linha. Crie uma função lambda chamada triplo que multiplica um número por 3. Chame triplo(4) e imprima o resultado.",
+          "codigo_inicial": "",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "12",
+            "regex_obrigatorio": ["lambda"]
+          },
+          "dicas": [
+            "A sintaxe é: nome = lambda parametro: expressao",
+            "triplo = lambda x: x * 3",
+            "print(triplo(4))"
+          ],
+          "explicacao": "lambda cria uma função sem precisar de def e sem nome próprio (por isso \"anônima\"), útil pra funções curtas e usadas uma única vez — como dentro de sorted(), map() ou filter(). triplo = lambda x: x * 3 é equivalente a escrever def triplo(x): return x * 3.",
+          "solucao": "triplo = lambda x: x * 3\nprint(triplo(4))",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "nome": "enumerate() e zip()",
+      "questoes": [
+        {
+          "id": 121,
+          "tipo": "codigo",
+          "enunciado": "enumerate() dá acesso ao índice de cada item durante um for. Dada a lista frutas = [\"maçã\", \"banana\", \"uva\"], use enumerate() para imprimir cada item no formato \"0 - maçã\", uma linha por fruta (índice começando em 0).",
+          "codigo_inicial": "frutas = [\"maçã\", \"banana\", \"uva\"]\n",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "0 - maçã\n1 - banana\n2 - uva",
+            "regex_obrigatorio": ["enumerate\\s*\\("]
+          },
+          "dicas": [
+            "A sintaxe é: for indice, item in enumerate(lista):",
+            "Dentro do for, use f-string ou concatenação pra montar \"indice - item\".",
+            "for i, fruta in enumerate(frutas): \\n     print(f\"{i} - {fruta}\")"
+          ],
+          "explicacao": "enumerate() envolve uma sequência e devolve pares (índice, item) a cada volta do for, evitando ter que criar e controlar manualmente um contador separado.",
+          "solucao": "frutas = [\"maçã\", \"banana\", \"uva\"]\nfor i, fruta in enumerate(frutas):\n    print(f\"{i} - {fruta}\")",
+          "xp": 20
+        },
+        {
+          "id": 122,
+          "tipo": "teorica",
+          "enunciado": "O que zip() faz quando usado com duas listas, por exemplo zip(nomes, idades)?",
+          "validacao": {
+            "tipo": "multipla_escolha",
+            "opcoes": [
+              "Compacta as duas listas em um arquivo .zip",
+              "Junta elementos de mesma posição das duas listas, formando pares",
+              "Ordena as duas listas juntas",
+              "Remove itens que aparecem repetidos entre as duas listas"
+            ],
+            "esperado": 1
+          },
+          "dicas": [
+            "Pense em juntar nomes[0] com idades[0], nomes[1] com idades[1], e assim por diante.",
+            "O resultado costuma ser percorrido com for nome, idade in zip(nomes, idades):",
+            "A resposta certa fala em juntar elementos de mesma posição em pares."
+          ],
+          "explicacao": "zip() combina duas (ou mais) sequências, posição a posição, formando pares (ou tuplas maiores). É muito usado para percorrer duas listas relacionadas ao mesmo tempo em um único for.",
+          "solucao": "nomes = [\"Ana\", \"Bruno\"]\nidades = [25, 30]\nfor nome, idade in zip(nomes, idades):\n    print(nome, idade)",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "nome": "Ordenação (sorted)",
+      "questoes": [
+        {
+          "id": 123,
+          "tipo": "codigo",
+          "enunciado": "Dada a lista numeros = [5, 2, 8, 1], use a função sorted() para imprimir essa lista ordenada de forma crescente (sem alterar a lista original com sort()).",
+          "codigo_inicial": "numeros = [5, 2, 8, 1]\n",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "[1, 2, 5, 8]",
+            "regex_obrigatorio": ["sorted\\s*\\("]
+          },
+          "dicas": [
+            "sorted(lista) devolve uma lista nova, ordenada, sem alterar a original.",
+            "print(sorted(numeros))",
+            "Lembre que sorted() por padrão ordena do menor pro maior."
+          ],
+          "explicacao": "sorted() recebe qualquer sequência e devolve uma nova lista ordenada, sem modificar a original — diferente do método lista.sort(), que ordena a lista original 'no lugar' e não devolve nada (retorna None).",
+          "solucao": "numeros = [5, 2, 8, 1]\nprint(sorted(numeros))",
+          "xp": 20
+        },
+        {
+          "id": 124,
+          "tipo": "codigo",
+          "enunciado": "sorted() aceita o parâmetro reverse para inverter a ordem. Dada a lista numeros = [5, 2, 8, 1], imprima essa lista ordenada de forma decrescente (do maior para o menor).",
+          "codigo_inicial": "numeros = [5, 2, 8, 1]\n",
+          "validacao": {
+            "tipo": "saida",
+            "esperado": "[8, 5, 2, 1]",
+            "regex_obrigatorio": ["reverse\\s*=\\s*True"]
+          },
+          "dicas": [
+            "sorted() aceita um segundo argumento chamado reverse.",
+            "sorted(numeros, reverse=True) inverte a ordem padrão.",
+            "print(sorted(numeros, reverse=True))"
+          ],
+          "explicacao": "O parâmetro reverse=True inverte o critério padrão de ordenação (crescente) para decrescente. Esse mesmo parâmetro funciona tanto em sorted() quanto no método lista.sort().",
+          "solucao": "numeros = [5, 2, 8, 1]\nprint(sorted(numeros, reverse=True))",
+          "xp": 20
+        }
+      ]
+    }
+  ]
+}

@@ -77,6 +77,8 @@ button {
   font-size: 15px;
   letter-spacing: 0.05em;
   border-radius: 2px;
+  text-decoration: none;
+  display: inline-block;
   transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
 }
 

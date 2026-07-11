@@ -39,9 +39,12 @@ pyquest/
 - ✅ Tela inicial de seleção: 3 avatares originais em pixel art (O Códex, A Guardiã, O Mentor) + escolha de modo via pílula azul/vermelha.
 - ✅ **Pílula azul (guiado)**: dicas normais após 3 erros, resolução automática após 8, sem perder XP ao errar.
 - ✅ **Pílula vermelha (hardcore)**: sem dicas, resolução só aparece se o jogador pedir explicitamente (abrindo mão do XP da questão), perde XP a cada erro, mas ganha XP em dobro ao acertar.
-- ✅ Nível **Fácil**: 29 de 100 questões prontas, cobrindo do `print()` até laços `while`.
-- 🔜 Completar as 100 questões do nível fácil.
-- 🔜 Níveis Médio e Difícil (atualmente aparecem bloqueados na interface).
+- ✅ Engrenagem no cabeçalho só troca a pílula (o avatar não muda no meio do jogo, de propósito).
+- ✅ Botões separados **Executar** (só roda o código e mostra a saída) e **Enviar resposta** (roda e conta como tentativa).
+- ✅ Nível **Fácil**: 29 questões, cobrindo do `print()` até laços `while`.
+- ✅ Nível **Médio**: 24 questões, cobrindo funções, parâmetros padrão, f-strings, dicionários, tuplas, sets, list comprehension, try/except, lambda, enumerate/zip e ordenação. Desbloqueado automaticamente ao concluir o Fácil.
+- 🔜 Nível Difícil (ainda não implementado — aba aparece bloqueada).
+- 🔜 Completar as 100 questões planejadas originalmente (fácil + médio juntos somam 53 até agora).
 - 🔜 Jogos futuros: Python para Análise de Dados, SQL (já com espaço reservado na home).
 
 ## Sobre os avatares

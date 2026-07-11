@@ -15,18 +15,18 @@
   <header class="topo">
     <a href="../../index.html" class="voltar">&larr; PyQuest</a>
     <div class="niveis" role="tablist" aria-label="Níveis de dificuldade">
-      <span class="nivel ativo" role="tab" aria-selected="true">Fácil</span>
-      <span class="nivel bloqueado" role="tab" aria-selected="false" title="Complete o nível fácil para desbloquear">Médio 🔒</span>
-      <span class="nivel bloqueado" role="tab" aria-selected="false" title="Complete o nível médio para desbloquear">Difícil 🔒</span>
+      <span class="nivel ativo" role="tab" aria-selected="true" data-nivel="facil">Fácil</span>
+      <span class="nivel bloqueado" role="tab" aria-selected="false" data-nivel="medio">Médio</span>
+      <span class="nivel bloqueado" role="tab" aria-selected="false" data-nivel="dificil">Difícil</span>
     </div>
     <div class="xp-total-wrap">
       <div class="xp-total"><span id="xp-valor">0</span> XP</div>
       <div id="xp-flutuante-area" class="xp-flutuante-area"></div>
     </div>
-    <button class="btn btn-config" id="btn-trocar-config" title="Trocar avatar ou modo de jogo">⚙</button>
+    <button class="btn btn-config" id="btn-trocar-config" title="Trocar modo de jogo (pílula)">⚙</button>
   </header>
 
-  <section class="barra-progresso-wrap">
+  <section class="barra-progresso-wrap oculto" id="secao-progresso">
     <div class="barra-info">
       <span id="modulo-atual">Carregando...</span>
       <span id="contador-questao">Questão 0 de 0</span>
@@ -39,20 +39,22 @@
 
   <!-- Tela de configuração inicial: escolha de avatar e de modo (pílula) -->
   <section class="tela-selecao panel oculto" id="tela-selecao">
-    <h2 class="titulo-selecao">Antes de entrar na Matrix...</h2>
+    <h2 class="titulo-selecao" id="titulo-tela-selecao">Antes de entrar na Matrix...</h2>
 
-    <h3 class="subtitulo-selecao">1. Escolha seu avatar</h3>
-    <div class="grade-avatares" id="grade-avatares"><!-- gerado via JS --></div>
+    <div id="etapa-avatar">
+      <h3 class="subtitulo-selecao">1. Escolha seu avatar</h3>
+      <div class="grade-avatares" id="grade-avatares"><!-- gerado via JS --></div>
+    </div>
 
-    <h3 class="subtitulo-selecao">2. Escolha sua pílula</h3>
+    <h3 class="subtitulo-selecao" id="titulo-etapa-pilula">2. Escolha sua pílula</h3>
     <div class="grade-pilulas">
       <button class="cartao-pilula azul" id="pilula-azul" data-modo="azul">
-        <span class="pilula-icone">💊</span>
+        <span class="pilula-formato"></span>
         <span class="pilula-nome">Pílula Azul — Modo Guiado</span>
         <span class="pilula-desc">Dicas liberadas após 3 erros, resolução após 8. Sem perder XP ao errar.</span>
       </button>
       <button class="cartao-pilula vermelha" id="pilula-vermelha" data-modo="vermelho">
-        <span class="pilula-icone">💊</span>
+        <span class="pilula-formato"></span>
         <span class="pilula-nome">Pílula Vermelha — Modo Hardcore</span>
         <span class="pilula-desc">Sem dicas. Resolução só se você pedir (e abre mão do XP da questão). XP em dobro ao acertar.</span>
       </button>
@@ -84,14 +86,15 @@
             <span class="console-dot verde"></span>
             <span class="console-titulo">saída &gt;_</span>
           </div>
-          <pre id="console-conteudo" class="console-conteudo">Clique em "Executar &amp; Enviar" para rodar seu código aqui.</pre>
+          <pre id="console-conteudo" class="console-conteudo">Clique em "Executar" para rodar seu código aqui.</pre>
         </div>
       </div>
 
       <div id="area-multipla-escolha" class="oculto"></div>
 
       <div class="linha-acoes">
-        <button class="btn btn-primary" id="btn-enviar">Executar &amp; Enviar</button>
+        <button class="btn" id="btn-executar">▶ Executar</button>
+        <button class="btn btn-primary" id="btn-enviar">Enviar resposta</button>
         <span class="tentativas-info" id="tentativas-info"></span>
       </div>
 
