@@ -2,6 +2,8 @@
 
 Jogo de treino de Python, 100% front-end (HTML, CSS e JavaScript puro), sem backend e sem banco de dados.
 
+> 🎮 Se você é jogador(a) e só quer saber como jogar (avatares, pílulas, como salvar seu progresso), veja o [**COMO_JOGAR.md**](./COMO_JOGAR.md). Este README aqui é técnico, voltado pra quem for mexer no código.
+
 - Python roda de verdade no navegador via [Pyodide](https://pyodide.org) (WebAssembly).
 - Progresso é salvo no `localStorage` do navegador, com opção de **baixar** (exportar `.json`) e **carregar** (importar `.json`) o progresso manualmente — assim dá pra continuar em outro navegador/computador.
 - Questões ficam em arquivos `.json` versionados no próprio repositório (conteúdo estático, sem necessidade de banco de dados).
